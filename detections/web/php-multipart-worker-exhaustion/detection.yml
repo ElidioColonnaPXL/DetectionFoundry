@@ -1,0 +1,33 @@
+id: DF-0008
+title: Burst of empty PHP POST responses from one client
+status: experimental
+author: Elidio Colonna
+created: 2026-11-07
+modified: 2026-12-05
+platform: web
+severity: high
+description: >-
+  One client sends 40 or more POST requests to PHP endpoints within 30 seconds that all
+  end with HTTP 200 and an empty body. In the PHP2Shell (dOOMs Day) incident, the attacker
+  held 149 Apache prefork workers with slow chunked multipart uploads before triggering
+  the PHP memory corruption bugs, so later requests would land on a prepared worker.
+attack: [T1499, T1190]
+cves: [CVE-2026-109619]
+data_sources:
+  - Apache or Nginx access logs (combined format)
+false_positives:
+  - Health-check or monitoring tools that POST to an empty PHP endpoint at high rate
+  - Load tests run against staging servers
+references:
+  - https://theguardedkernel.be/articles/inside-php2shell-multipart-oom-reverse-shell/
+  - https://github.com/php/php-src/security/advisories/GHSA-6wmf-4rv5-p3rp
+  - https://sigmahq.io/docs/meta/correlations.html
+article: https://theguardedkernel.be/articles/inside-php2shell-multipart-oom-reverse-shell/
+test_data: synthetic
+queries:
+  sentinel:
+    manual: true
+    reason: The Kusto backend does not convert Sigma correlation rules and ASIM has no client IP or response size mapping.
+  elastic:
+    manual: true
+    reason: The Lucene backend does not support correlation rules; the manual query uses ES|QL.

@@ -1,0 +1,22 @@
+[
+  {
+    "EventID": 1,
+    "UtcTime": "2026-10-15 07:31:02.450",
+    "Computer": "CYM-DEN-W10-042.cymbal.corp",
+    "Image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+    "CommandLine": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File \\\\cymbal.corp\\NETLOGON\\inventory.ps1",
+    "ParentImage": "C:\\Windows\\System32\\wscript.exe",
+    "ParentCommandLine": "\"C:\\Windows\\System32\\WScript.exe\" \"\\\\cymbal.corp\\NETLOGON\\logon.vbs\"",
+    "User": "CYMBAL\\marcus.vance"
+  },
+  {
+    "EventID": 1,
+    "UtcTime": "2026-10-15 11:20:40.900",
+    "Computer": "CYM-DEN-W10-042.cymbal.corp",
+    "Image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+    "CommandLine": "powershell.exe -Command \"Invoke-WebRequest https://intranet.cymbal.corp/tools/agent.msi -OutFile C:\\Temp\\agent.msi; Start-Process msiexec.exe -ArgumentList '/i C:\\Temp\\agent.msi /qn'\"",
+    "ParentImage": "C:\\Program Files\\ManageEngine\\UEMS_Agent\\bin\\dcagentservice.exe",
+    "ParentCommandLine": "dcagentservice.exe",
+    "User": "NT AUTHORITY\\SYSTEM"
+  }
+]

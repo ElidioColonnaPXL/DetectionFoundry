@@ -1,0 +1,16 @@
+<!-- DF-0006 Script host launches PowerShell that downloads and starts a file. Requires Sysmon Event ID 1. -->
+<group name="detectionfoundry,windows,sysmon,execution,">
+  <rule id="100060" level="12">
+    <if_group>sysmon_event1</if_group>
+    <field name="win.eventdata.parentImage" type="pcre2">(?i)\\[wc]script\.exe$</field>
+    <field name="win.eventdata.image" type="pcre2">(?i)\\(powershell|pwsh)\.exe$</field>
+    <field name="win.eventdata.commandLine" type="pcre2">(?i)(Invoke-WebRequest|\biwr\s|Net\.WebClient|DownloadFile|DownloadString|Start-BitsTransfer|Invoke-RestMethod|\birm\s)</field>
+    <field name="win.eventdata.commandLine" type="pcre2">(?i)(Start-Process|\bsaps\s|Invoke-Expression|\biex\b)</field>
+    <description>DF-0006: $(win.eventdata.parentImage) started PowerShell that downloads and executes a file</description>
+    <options>no_full_log</options>
+    <mitre>
+      <id>T1059.001</id>
+      <id>T1105</id>
+    </mitre>
+  </rule>
+</group>

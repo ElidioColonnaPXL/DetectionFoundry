@@ -1,0 +1,2 @@
+imWebSession
+| where Url contains "/install.php" and (HttpRequestMethod =~ "POST" or (Url contains "profile=" or Url contains "langcode="))

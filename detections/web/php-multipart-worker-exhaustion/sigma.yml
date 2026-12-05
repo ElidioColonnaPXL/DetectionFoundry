@@ -1,0 +1,57 @@
+title: Empty PHP POST Response
+name: df_php_empty_post_response
+id: 7a3e5c1d-9b2f-4e8a-b6d4-0c1f2e3a4b08
+status: experimental
+description: A POST to a PHP endpoint answered with HTTP 200 and zero bytes. Building block for the burst correlation below.
+author: Elidio Colonna (The Guarded Kernel)
+date: 2026-11-07
+modified: 2026-12-05
+tags:
+  - attack.impact
+  - attack.initial-access
+  - attack.t1499
+  - attack.t1190
+  - cve.2026-109619
+logsource:
+  category: webserver
+detection:
+  selection:
+    cs-method: 'POST'
+    c-uri|contains: '.php'
+    sc-status: 200
+    sc-bytes: 0
+  condition: selection
+level: informational
+---
+title: Burst of Empty PHP POST Responses From One Client
+id: 1f6b8d2e-4c7a-4b3e-9e5f-2d8c7a6b5f08
+status: experimental
+description: |
+  40 or more empty-bodied 200 responses to PHP POSTs from one client within 30 seconds. Matches
+  the worker-pool occupation stage of the PHP2Shell exploit chain (CVE-2026-109619 requires the
+  attacker's requests to reach the same persistent worker). Tune the threshold to the server's
+  worker pool size.
+references:
+  - https://theguardedkernel.be/articles/inside-php2shell-multipart-oom-reverse-shell/
+  - https://github.com/php/php-src/security/advisories/GHSA-6wmf-4rv5-p3rp
+author: Elidio Colonna (The Guarded Kernel)
+date: 2026-11-07
+modified: 2026-12-05
+tags:
+  - attack.impact
+  - attack.initial-access
+  - attack.t1499
+  - attack.t1190
+  - cve.2026-109619
+correlation:
+  type: event_count
+  rules:
+    - df_php_empty_post_response
+  group-by:
+    - c-ip
+  timespan: 30s
+  condition:
+    gte: 40
+falsepositives:
+  - Monitoring tools posting to an empty PHP endpoint at high rate
+level: high

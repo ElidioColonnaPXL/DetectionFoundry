@@ -1,0 +1,17 @@
+cases:
+  - name: unpacked tool in Downloads resolves discord.com
+    log_format: json
+    location: EventChannel
+    event:
+      win:
+        system: {providerName: Microsoft-Windows-Sysmon, eventID: "22", channel: Microsoft-Windows-Sysmon/Operational, severityValue: INFORMATION, computer: ws-sales03.corp.local}
+        eventdata: {image: 'C:\\Users\\jdoe\\Downloads\\keydis.exe', queryName: discord.com, queryStatus: "0"}
+    expect: 100030
+  - name: installed Discord client resolves discord.com
+    log_format: json
+    location: EventChannel
+    event:
+      win:
+        system: {providerName: Microsoft-Windows-Sysmon, eventID: "22", channel: Microsoft-Windows-Sysmon/Operational, severityValue: INFORMATION, computer: ws-sales03.corp.local}
+        eventdata: {image: 'C:\\Users\\jdoe\\AppData\\Local\\Discord\\app-1.0.9200\\Discord.exe', queryName: discord.com, queryStatus: "0"}
+    expect: null

@@ -1,0 +1,2 @@
+DeviceImageLoadEvents
+| where InitiatingProcessFolderPath endswith "\\svchost.exe" and (FolderPath endswith "\\TSMSISrv.dll" or FolderPath endswith "\\TSVIPSrv.dll")

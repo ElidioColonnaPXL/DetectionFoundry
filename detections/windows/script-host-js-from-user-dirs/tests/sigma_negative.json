@@ -1,0 +1,29 @@
+[
+  {
+    "EventID": 1,
+    "UtcTime": "2026-10-15 08:00:03.100",
+    "Computer": "CYM-DEN-W10-042.cymbal.corp",
+    "Image": "C:\\Windows\\System32\\cscript.exe",
+    "CommandLine": "cscript.exe //nologo C:\\Windows\\System32\\slmgr.vbs /dli",
+    "ParentImage": "C:\\Windows\\System32\\cmd.exe",
+    "User": "CYMBAL\\it.admin"
+  },
+  {
+    "EventID": 1,
+    "UtcTime": "2026-10-15 08:05:44.004",
+    "Computer": "CYM-DEN-W10-042.cymbal.corp",
+    "Image": "C:\\Windows\\System32\\wscript.exe",
+    "CommandLine": "\"C:\\Windows\\System32\\WScript.exe\" \"\\\\cymbal.corp\\NETLOGON\\map-drives.js\"",
+    "ParentImage": "C:\\Windows\\System32\\userinit.exe",
+    "User": "CYMBAL\\marcus.vance"
+  },
+  {
+    "EventID": 1,
+    "UtcTime": "2026-10-15 09:12:00.551",
+    "Computer": "CYM-DEN-W10-042.cymbal.corp",
+    "Image": "C:\\Program Files\\nodejs\\node.exe",
+    "CommandLine": "node.exe C:\\Users\\marcus.vance\\Downloads\\build.js",
+    "ParentImage": "C:\\Windows\\System32\\cmd.exe",
+    "User": "CYMBAL\\marcus.vance"
+  }
+]

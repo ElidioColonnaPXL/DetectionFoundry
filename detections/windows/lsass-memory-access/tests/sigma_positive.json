@@ -1,0 +1,22 @@
+[
+  {
+    "EventID": 10,
+    "UtcTime": "2026-12-01 14:02:11.090",
+    "Computer": "ws-fin02.corp.local",
+    "SourceImage": "C:\\Users\\Public\\m64.exe",
+    "TargetImage": "C:\\Windows\\system32\\lsass.exe",
+    "GrantedAccess": "0x1010",
+    "CallTrace": "C:\\Windows\\SYSTEM32\\ntdll.dll+9d4c4|C:\\Windows\\System32\\KERNELBASE.dll+2c13e|C:\\Users\\Public\\m64.exe+4b1f2",
+    "SourceUser": "CORP\\helpdesk01"
+  },
+  {
+    "EventID": 10,
+    "UtcTime": "2026-12-01 14:05:40.511",
+    "Computer": "ws-fin02.corp.local",
+    "SourceImage": "C:\\Windows\\System32\\rundll32.exe",
+    "TargetImage": "C:\\Windows\\system32\\lsass.exe",
+    "GrantedAccess": "0x1fffff",
+    "CallTrace": "C:\\Windows\\SYSTEM32\\ntdll.dll+9d4c4|C:\\Windows\\System32\\KERNELBASE.dll+2c13e|C:\\Windows\\System32\\dbgcore.DLL+7a52|C:\\Windows\\System32\\comsvcs.dll+3a1d1",
+    "SourceUser": "NT AUTHORITY\\SYSTEM"
+  }
+]

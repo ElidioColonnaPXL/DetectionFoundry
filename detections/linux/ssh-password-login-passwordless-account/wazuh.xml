@@ -1,0 +1,15 @@
+<!-- DF-0011 SSH password login to an account that has no password (CVE-2026-123158).
+     Needs the CDB list etc/lists/detectionfoundry/passwordless-accounts (see collect_passwordless_accounts.sh)
+     and a matching <list> entry in the <ruleset> section of ossec.conf. -->
+<group name="detectionfoundry,linux,sshd,authentication_success,">
+  <rule id="100110" level="15">
+    <if_sid>5715</if_sid>
+    <match>Accepted password for</match>
+    <list field="user" lookup="match_key">etc/lists/detectionfoundry/passwordless-accounts</list>
+    <description>DF-0011: SSH password accepted for $(dstuser), an account with no password, from $(srcip) (possible CVE-2026-123158)</description>
+    <mitre>
+      <id>T1078.003</id>
+      <id>T1190</id>
+    </mitre>
+  </rule>
+</group>

@@ -1,0 +1,27 @@
+id: DF-0002
+title: Winnti RevivalStone rootkit string cluster
+status: experimental
+author: Elidio Colonna
+created: 2026-10-24
+modified: 2026-12-05
+platform: file
+severity: medium
+description: >-
+  YARA triage rule for files that combine three strings described for the Winnti
+  RevivalStone kernel rootkit: the IPSecMiniPort protocol name, NDIS.SYS and the
+  \Device\Beep device path. Intended for retro-hunting and sample triage, not attribution.
+attack: [T1014]
+intel:
+  threat_actors: [APT41, Winnti Group]
+  malware: [Winnti]
+  misp_galaxy:
+    - misp-galaxy:threat-actor="APT41"
+data_sources:
+  - Files on disk or in a sample repository (YARA scan)
+false_positives:
+  - Legitimate network filter drivers that reference NDIS.SYS and the Beep device (unlikely to also contain IPSecMiniPort)
+references:
+  - https://www.lac.co.jp/lacwatch/report/20250213_004283.html
+  - https://attack.mitre.org/techniques/T1014/
+article: https://theguardedkernel.be/articles/tracking-winnti/
+test_data: synthetic

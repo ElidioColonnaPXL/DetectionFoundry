@@ -1,0 +1,32 @@
+title: Discord DNS Query From a Downloads or Temp Directory
+id: ee127a91-0496-4f30-94e6-8779c5da2633
+status: experimental
+description: |
+  Flags DNS queries for discord.com made by a process running from a Downloads or user Temp
+  directory. Discord bot-API exfiltration (as used by the KeyDis keylogger) starts with this
+  lookup. Does not establish keylogging or exfiltration on its own.
+references:
+  - https://theguardedkernel.be/articles/keydis/
+author: Elidio Colonna (The Guarded Kernel)
+date: 2026-10-27
+modified: 2026-12-05
+tags:
+  - attack.exfiltration
+  - attack.t1567
+logsource:
+  category: dns_query
+  product: windows
+detection:
+  selection_domain:
+    QueryName:
+      - 'discord.com'
+      - 'discord.com.'
+  selection_location:
+    Image|contains:
+      - '\Downloads\'
+      - '\AppData\Local\Temp\'
+  condition: selection_domain and selection_location
+falsepositives:
+  - Portable chat clients and legitimate bots
+  - Installers and developer utilities launched from these directories
+level: low

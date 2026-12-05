@@ -1,0 +1,14 @@
+# Fixtures are built at test time from these strings; no malware is stored in the repo.
+positive:
+  - name: revivalstone-rootkit-string-set
+    pe: true
+    ascii: ["NDIS.SYS", "KeInitializeSpinLock"]
+    wide: ["IPSecMiniPort", "\\Device\\Beep"]
+negative:
+  - name: generic-ndis-filter-driver
+    pe: true
+    ascii: ["NDIS.SYS", "NdisFRegisterFilterDriver"]
+    wide: ["\\Device\\Beep"]
+  - name: windows-ipsec-documentation-text
+    pe: false
+    ascii: ["IPSecMiniPort", "NDIS.SYS", "\\Device\\Beep"]

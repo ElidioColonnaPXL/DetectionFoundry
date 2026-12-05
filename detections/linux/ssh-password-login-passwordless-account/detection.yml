@@ -1,0 +1,30 @@
+id: DF-0011
+title: SSH password login to an account that has no password
+status: experimental
+author: Elidio Colonna
+created: 2026-11-09
+modified: 2026-12-05
+platform: linux
+severity: critical
+description: >-
+  sshd accepts password authentication for an account whose /etc/shadow password field
+  is "*" (no usable password). That should be impossible; on Alpine systems without PAM it
+  is the signature of CVE-2026-123158, where an over-long password makes musl crypt()
+  return "*" and OpenSSH accepts the match.
+attack: [T1078.003, T1190]
+cves: [CVE-2026-123158]
+data_sources:
+  - sshd logs (/var/log/auth.log, /var/log/secure or /var/log/messages)
+  - A list of local accounts whose shadow field is "*", collected from each host
+false_positives:
+  - An account that was given a password after the list was collected (stale list)
+references:
+  - https://theguardedkernel.be/articles/sshole-alpine-jumpbox-password-bypass/
+  - https://alpinelinux.org/posts/2026-11-05-openssh-password-authentication-bypass/
+  - https://www.openssh.org/txt/release-10.6p2
+article: https://theguardedkernel.be/articles/sshole-alpine-jumpbox-password-bypass/
+test_data: synthetic
+queries:
+  sentinel:
+    manual: true
+    reason: sshd lines land in the Syslog table without parsed fields; the query parses SyslogMessage.

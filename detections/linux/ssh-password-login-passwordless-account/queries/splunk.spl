@@ -1,0 +1,1 @@
+sourcetype="linux_secure" _raw="*Accepted password for *" user IN ("adminsvc", "backup", "svc_monitor")

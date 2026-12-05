@@ -1,0 +1,29 @@
+name: Detection request
+description: A behaviour, CVE or threat the library should detect
+labels: [detection-request]
+body:
+  - type: input
+    id: what
+    attributes:
+      label: What should be detected?
+      placeholder: e.g. rundll32 loading a DLL from a user-writable directory
+    validations:
+      required: true
+  - type: input
+    id: attack
+    attributes:
+      label: ATT&CK technique(s)
+      placeholder: T1218.011
+  - type: input
+    id: cve
+    attributes:
+      label: CVE(s), if any
+  - type: textarea
+    id: telemetry
+    attributes:
+      label: Which logs would show it?
+      description: Event IDs, log files, tables. If nothing logs it, it is not a detection yet.
+  - type: textarea
+    id: references
+    attributes:
+      label: References

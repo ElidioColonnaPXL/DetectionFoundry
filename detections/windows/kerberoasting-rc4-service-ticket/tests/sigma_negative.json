@@ -1,0 +1,35 @@
+[
+  {
+    "EventID": 4769,
+    "TimeCreated": "2026-10-15T20:35:40.010Z",
+    "Computer": "CYM-DC-01.cymbal.corp",
+    "TargetUserName": "marcus.vance@CYMBAL.CORP",
+    "ServiceName": "svc_sql",
+    "TicketOptions": "0x40810000",
+    "TicketEncryptionType": "0x12",
+    "IpAddress": "::ffff:10.240.32.120",
+    "Status": "0x0"
+  },
+  {
+    "EventID": 4769,
+    "TimeCreated": "2026-10-15T20:36:02.551",
+    "Computer": "CYM-DC-01.cymbal.corp",
+    "TargetUserName": "CYM-FS-01$@CYMBAL.CORP",
+    "ServiceName": "CYM-DC-01$",
+    "TicketOptions": "0x40810000",
+    "TicketEncryptionType": "0x17",
+    "IpAddress": "::ffff:10.240.40.5",
+    "Status": "0x0"
+  },
+  {
+    "EventID": 4769,
+    "TimeCreated": "2026-10-15T20:37:12.004",
+    "Computer": "CYM-DC-01.cymbal.corp",
+    "TargetUserName": "marcus.vance@CYMBAL.CORP",
+    "ServiceName": "svc_legacy",
+    "TicketOptions": "0x40810000",
+    "TicketEncryptionType": "0x17",
+    "IpAddress": "::ffff:10.240.32.115",
+    "Status": "0x1b"
+  }
+]

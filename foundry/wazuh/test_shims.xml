@@ -1,0 +1,53 @@
+<!--
+  TEST-ONLY shims. Never deploy this file.
+
+  wazuh-logtest cannot replay Windows EventChannel events: in production they are
+  decoded by the agent-side "windows_eventchannel" decoder, which logtest does not
+  reach. The harness therefore sends Windows events as JSON and these shim rules give
+  them the same groups that the built-in parents add in production (rules 61603,
+  61609, 61612, 61650 for Sysmon and 60106 for Security). The harness installs this
+  file as ruleset/rules/0596-*.xml, after the built-in parents and before the built-in
+  Sysmon detections (0800+). Built-in detections therefore attach to the shims too and
+  compete with DetectionFoundry rules exactly as they do in production.
+
+  Linux and web rules need no shims: they run through the real built-in decoders
+  and parent rules.
+-->
+<group name="detectionfoundry_test_shim,">
+  <rule id="119901" level="0">
+    <decoded_as>json</decoded_as>
+    <field name="win.system.channel">^Microsoft-Windows-Sysmon/Operational$</field>
+    <field name="win.system.eventID">^1$</field>
+    <description>TEST SHIM: Sysmon Event 1 (built-in 61603)</description>
+    <group>windows,sysmon,sysmon_event1,</group>
+  </rule>
+  <rule id="119907" level="0">
+    <decoded_as>json</decoded_as>
+    <field name="win.system.channel">^Microsoft-Windows-Sysmon/Operational$</field>
+    <field name="win.system.eventID">^7$</field>
+    <description>TEST SHIM: Sysmon Event 7 (built-in 61609)</description>
+    <group>windows,sysmon,sysmon_event7,</group>
+  </rule>
+  <rule id="119910" level="0">
+    <decoded_as>json</decoded_as>
+    <field name="win.system.channel">^Microsoft-Windows-Sysmon/Operational$</field>
+    <field name="win.system.eventID">^10$</field>
+    <description>TEST SHIM: Sysmon Event 10 (built-in 61612)</description>
+    <group>windows,sysmon,sysmon_event_10,</group>
+  </rule>
+  <rule id="119922" level="0">
+    <decoded_as>json</decoded_as>
+    <field name="win.system.channel">^Microsoft-Windows-Sysmon/Operational$</field>
+    <field name="win.system.eventID">^22$</field>
+    <description>TEST SHIM: Sysmon Event 22 (built-in 61650)</description>
+    <group>windows,sysmon,sysmon_event_22,</group>
+  </rule>
+  <rule id="119969" level="0">
+    <decoded_as>json</decoded_as>
+    <field name="win.system.channel">^Security$</field>
+    <field name="win.system.eventID">^4769$</field>
+    <field name="win.system.severityValue">^AUDIT_SUCCESS$</field>
+    <description>TEST SHIM: Security 4769 success (built-in 60106)</description>
+    <group>windows,windows_security,authentication_success,</group>
+  </rule>
+</group>

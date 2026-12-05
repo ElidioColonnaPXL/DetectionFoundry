@@ -1,0 +1,40 @@
+title: Windows Script Host Runs JavaScript From Downloads or Temp
+id: 3c6f0b52-6c1e-4f0e-9d0a-5b2a7f9e1d05
+status: experimental
+description: |
+  Detects wscript.exe or cscript.exe executing a .js/.jse file located in a Downloads folder or in
+  the user Temp folder (where Explorer extracts files opened from a ZIP). Fake browser update
+  campaigns such as FAKEUPDATES/SocGholish rely on the user double-clicking such a file.
+references:
+  - https://theguardedkernel.be/articles/deceptive-click-fakeupdates/
+author: Elidio Colonna (The Guarded Kernel)
+date: 2026-11-02
+modified: 2026-12-05
+tags:
+  - attack.execution
+  - attack.t1059.007
+  - attack.t1204.002
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_host:
+    Image|endswith:
+      - '\wscript.exe'
+      - '\cscript.exe'
+  selection_script:
+    CommandLine|contains:
+      - '.js"'
+      - ".js'"
+      - '.jse'
+  selection_script_end:
+    CommandLine|endswith: '.js'
+  selection_location:
+    CommandLine|contains:
+      - '\Downloads\'
+      - '\AppData\Local\Temp\'
+  condition: selection_host and 1 of selection_script* and selection_location
+falsepositives:
+  - Internal JavaScript utilities delivered by mail or download
+  - Installers that run .js helpers from Temp
+level: medium

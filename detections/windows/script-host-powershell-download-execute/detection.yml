@@ -1,0 +1,28 @@
+id: DF-0006
+title: Script host launches PowerShell that downloads and starts a file
+status: experimental
+author: Elidio Colonna
+created: 2026-11-02
+modified: 2026-12-05
+platform: windows
+severity: high
+description: >-
+  wscript.exe or cscript.exe starts PowerShell with a command line that both downloads
+  content and executes it. In the FAKEUPDATES case, the JavaScript dropper launched
+  hidden PowerShell that fetched a .png URL, saved it as an .exe in Temp and started it.
+attack: [T1059.001, T1105]
+intel:
+  malware: [FAKEUPDATES, SocGholish]
+  misp_galaxy:
+    - misp-galaxy:malpedia="FAKEUPDATES"
+data_sources:
+  - Sysmon Event ID 1 (Process creation)
+  - Defender for Endpoint DeviceProcessEvents
+false_positives:
+  - Legacy software deployment scripts written in VBScript/JScript that bootstrap PowerShell installers
+references:
+  - https://theguardedkernel.be/articles/deceptive-click-fakeupdates/
+  - https://attack.mitre.org/techniques/T1059/001/
+  - https://attack.mitre.org/techniques/T1105/
+article: https://theguardedkernel.be/articles/deceptive-click-fakeupdates/
+test_data: synthetic

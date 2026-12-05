@@ -1,0 +1,1 @@
+sourcetype="access_combined" uri="*/install.php*" method="POST" OR uri IN ("*profile=*", "*langcode=*")

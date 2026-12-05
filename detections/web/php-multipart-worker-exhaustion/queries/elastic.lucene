@@ -1,0 +1,7 @@
+// Manual ES|QL (Kibana Discover or an ES|QL detection rule). Lucene cannot express the per-client count.
+FROM logs-apache.access-*
+| WHERE http.request.method == "POST" AND url.original LIKE "*.php*"
+    AND http.response.status_code == 200 AND http.response.body.bytes == 0
+| EVAL window = DATE_TRUNC(30 seconds, @timestamp)
+| STATS requests = COUNT(*) BY source.ip, window
+| WHERE requests >= 40

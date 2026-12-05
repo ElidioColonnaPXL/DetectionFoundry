@@ -1,0 +1,41 @@
+name: DetectionFoundry - Linux sources in Elastic (ECS)
+priority: 20
+transformations:
+  # Process events from Elastic Defend or Auditbeat, ECS field names.
+  - id: ecs_linux_process_fields
+    type: field_name_mapping
+    mapping:
+      Image: process.executable
+      ParentImage: process.parent.executable
+      CommandLine: process.command_line
+      User: user.name
+    rule_conditions:
+      - type: logsource
+        product: linux
+        category: process_creation
+  - id: ecs_linux_process_event
+    type: add_condition
+    conditions:
+      event.category: process
+      event.type: start
+    rule_conditions:
+      - type: logsource
+        product: linux
+        category: process_creation
+  # Filebeat system module, auth fileset.
+  - id: ecs_linux_sshd_fields
+    type: field_name_mapping
+    mapping:
+      user: user.name
+    rule_conditions:
+      - type: logsource
+        product: linux
+        service: sshd
+  - id: ecs_linux_sshd_dataset
+    type: add_condition
+    conditions:
+      event.dataset: system.auth
+    rule_conditions:
+      - type: logsource
+        product: linux
+        service: sshd

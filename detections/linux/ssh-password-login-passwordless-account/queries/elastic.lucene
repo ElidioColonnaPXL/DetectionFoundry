@@ -1,0 +1,1 @@
+event.dataset:system.auth AND (message:*Accepted\ password\ for\ * AND (user.name:(adminsvc OR backup OR svc_monitor)))

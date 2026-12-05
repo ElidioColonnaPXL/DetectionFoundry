@@ -1,0 +1,37 @@
+title: SSH Password Login to an Account That Has No Password
+id: 9c4e2a7b-5d1f-4e3a-8b6c-0f9e8d7c6b11
+status: experimental
+description: |
+  Detects sshd accepting a password for an account whose /etc/shadow password field is "*".
+  Exploitation of CVE-2026-123158 (OpenSSH on Alpine without PAM) produces exactly this. The
+  account list below is an example and must be generated per environment, e.g. with
+  awk -F: '$2=="*"{print $1}' /etc/shadow
+references:
+  - https://alpinelinux.org/posts/2026-11-05-openssh-password-authentication-bypass/
+  - https://theguardedkernel.be/articles/sshole-alpine-jumpbox-password-bypass/
+author: Elidio Colonna (The Guarded Kernel)
+date: 2026-11-09
+modified: 2026-12-05
+tags:
+  - attack.initial-access
+  - attack.persistence
+  - attack.t1078.003
+  - attack.t1190
+  - cve.2026-123158
+logsource:
+  product: linux
+  service: sshd
+  definition: 'sshd syslog lines; the parser exposes the free text as "message" and the account as "user".'
+detection:
+  selection_accept:
+    message|contains: 'Accepted password for '
+  selection_passwordless_accounts:
+    # Example list. Replace with the accounts whose shadow field is "*" in your environment.
+    user:
+      - 'adminsvc'
+      - 'backup'
+      - 'svc_monitor'
+  condition: all of selection_*
+falsepositives:
+  - Stale account list (an account received a real password after collection)
+level: critical

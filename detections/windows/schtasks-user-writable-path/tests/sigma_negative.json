@@ -1,0 +1,22 @@
+[
+  {
+    "EventID": 1,
+    "UtcTime": "2026-12-02 10:00:00.000",
+    "Computer": "ws-hr04.corp.local",
+    "Image": "C:\\Windows\\System32\\schtasks.exe",
+    "OriginalFileName": "schtasks.exe",
+    "CommandLine": "schtasks /query /tn \"\\Microsoft\\Windows\\Defrag\\ScheduledDefrag\"",
+    "ParentImage": "C:\\Windows\\System32\\cmd.exe",
+    "User": "CORP\\it.admin"
+  },
+  {
+    "EventID": 1,
+    "UtcTime": "2026-12-02 10:05:12.410",
+    "Computer": "srv-app03.corp.local",
+    "Image": "C:\\Windows\\System32\\schtasks.exe",
+    "OriginalFileName": "schtasks.exe",
+    "CommandLine": "schtasks /create /sc daily /st 02:00 /tn \"Backup\\Nightly\" /tr \"C:\\Program Files\\Veeam\\Endpoint Backup\\Veeam.EndPoint.Manager.exe /backup\" /ru SYSTEM",
+    "ParentImage": "C:\\Windows\\System32\\msiexec.exe",
+    "User": "NT AUTHORITY\\SYSTEM"
+  }
+]

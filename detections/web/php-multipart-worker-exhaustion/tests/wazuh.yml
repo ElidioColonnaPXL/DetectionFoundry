@@ -1,0 +1,16 @@
+cases:
+  - name: 45 empty PHP POSTs from the attacker
+    location: /var/log/apache2/access.log
+    event: '192.168.72.1 - - [28/Oct/2026:08:42:52 +0000] "POST /index.php HTTP/1.1" 200 0 "-" "-"'
+    repeat: 45
+    expect: 100081
+  - name: 12 empty health-check POSTs from a probe
+    location: /var/log/apache2/access.log
+    event: '10.0.5.20 - - [28/Oct/2026:08:42:52 +0000] "POST /healthcheck.php HTTP/1.1" 200 0 "-" "kube-probe/1.31"'
+    repeat: 12
+    expect_not: 100081
+  - name: normal login POSTs with a body
+    location: /var/log/apache2/access.log
+    event: '198.51.100.77 - - [28/Oct/2026:08:42:52 +0000] "POST /wp-login.php HTTP/1.1" 200 4512 "-" "Mozilla/5.0"'
+    repeat: 50
+    expect: null

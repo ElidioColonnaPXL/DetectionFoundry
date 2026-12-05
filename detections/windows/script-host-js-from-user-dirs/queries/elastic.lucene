@@ -1,0 +1,1 @@
+(process.executable.caseless:(*\\wscript.exe OR *\\cscript.exe)) AND ((process.command_line:(*.js\"* OR *.js'* OR *.jse*)) OR process.command_line:*.js) AND (process.command_line:(*\\Downloads\\* OR *\\AppData\\Local\\Temp\\*))

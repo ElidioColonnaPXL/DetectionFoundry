@@ -1,0 +1,32 @@
+title: Drupal Installer Used on an Installed Site
+id: 8a1c6e2f-3b5d-4c7e-9f0a-1b2c3d4e5f14
+status: experimental
+description: |
+  Detects requests that drive Drupal's install.php through installation steps: any POST, or GETs
+  carrying installer parameters (profile=, langcode=). Exploitation of CVE-2026-132165 abuses the
+  installer to reinstall an existing site for takeover or code execution.
+references:
+  - https://www.drupal.org/sa-core-2026-017
+author: Elidio Colonna (The Guarded Kernel)
+date: 2026-12-05
+tags:
+  - attack.initial-access
+  - attack.t1190
+  - cve.2026-132165
+  - detection.emerging-threats
+logsource:
+  category: webserver
+detection:
+  selection_installer:
+    c-uri|contains: '/install.php'
+  selection_post:
+    cs-method: 'POST'
+  selection_steps:
+    c-uri|contains:
+      - 'profile='
+      - 'langcode='
+  condition: selection_installer and (selection_post or selection_steps)
+falsepositives:
+  - A genuine new installation or staging rebuild
+  - Vulnerability scanners
+level: high

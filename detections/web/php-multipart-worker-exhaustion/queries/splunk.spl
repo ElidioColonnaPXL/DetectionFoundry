@@ -1,0 +1,6 @@
+sourcetype="access_combined" method="POST" uri="*.php*" status=200 bytes=0
+
+| bin _time span=30s
+| stats count as event_count by _time clientip
+
+| search event_count >= 40

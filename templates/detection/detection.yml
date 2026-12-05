@@ -1,0 +1,29 @@
+# Metadata for DF-XXXX. Schema: foundry/schema/detection.schema.json
+id: DF-XXXX
+title: Short title of the behaviour you detect
+status: experimental            # experimental -> test (validated in a lab) -> stable (ran in production)
+author: Elidio Colonna
+created: YYYY-MM-DD
+platform: PLATFORM              # windows | linux | web | file
+severity: medium                # informational | low | medium | high | critical
+description: >-
+  One paragraph: what the attacker does, why it matters, and what this detection looks for.
+attack: [T0000]                 # ATT&CK technique IDs, sub-techniques allowed (T1059.001)
+# cves: [CVE-YYYY-NNNNN]        # CVEs this detection targets (shows up in coverage/CVE_COVERAGE.md)
+# intel:
+#   threat_actors: []
+#   malware: []
+#   misp_galaxy: ['misp-galaxy:threat-actor="APT41"']
+#   kev: true
+data_sources:
+  - The log source and event IDs this needs
+false_positives:
+  - What benign activity looks the same
+references:
+  - https://example.org/advisory-or-report
+# article: https://theguardedkernel.be/...   # your write-up, if there is one
+test_data: synthetic            # synthetic | lab | public-dataset
+# queries:                      # only when the generated query needs help
+#   sentinel:
+#     manual: true
+#     reason: Why the Kusto backend cannot express this

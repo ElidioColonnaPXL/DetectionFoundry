@@ -1,0 +1,56 @@
+title: Web Server Process or Account Starts a Shell or Network Tool
+id: 6d2f8a4b-3e1c-4b7d-9a5e-8c0d1e2f3a10
+status: experimental
+description: |
+  Detects a shell or network relay tool started by Apache, Nginx, Lighttpd or PHP-FPM, or running
+  as a common web server account. Typical outcome of web shell use or remote code execution in a
+  web application (e.g. the PHP2Shell www-data reverse shell).
+references:
+  - https://theguardedkernel.be/articles/inside-php2shell-multipart-oom-reverse-shell/
+  - https://attack.mitre.org/techniques/T1505/003/
+author: Elidio Colonna (The Guarded Kernel)
+date: 2026-11-07
+modified: 2026-12-05
+tags:
+  - attack.execution
+  - attack.persistence
+  - attack.t1059.004
+  - attack.t1505.003
+logsource:
+  product: linux
+  category: process_creation
+detection:
+  selection_parent:
+    ParentImage|endswith:
+      - '/apache2'
+      - '/httpd'
+      - '/nginx'
+      - '/lighttpd'
+  selection_parent_fpm:
+    ParentImage|contains: '/php-fpm'
+  selection_user:
+    User:
+      - 'www-data'
+      - 'apache'
+      - 'nginx'
+      - 'http'
+  selection_child:
+    Image|endswith:
+      - '/sh'
+      - '/bash'
+      - '/dash'
+      - '/zsh'
+      - '/nc'
+      - '/ncat'
+      - '/netcat'
+      - '/nc.openbsd'
+      - '/nc.traditional'
+      - '/socat'
+  filter_mail:
+    CommandLine|contains:
+      - '/usr/sbin/sendmail'
+      - '/usr/lib/sendmail'
+  condition: (1 of selection_parent* or selection_user) and selection_child and not filter_mail
+falsepositives:
+  - PHP applications that legitimately shell out (mail, image conversion)
+level: high

@@ -1,0 +1,7 @@
+[
+  {
+    "timestamp": "YYYY-MM-DDT10:00:00Z",
+    "Image": "C:\\Users\\alice\\Downloads\\example.exe",
+    "CommandLine": "example.exe --malicious"
+  }
+]

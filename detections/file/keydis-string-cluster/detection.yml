@@ -1,0 +1,23 @@
+id: DF-0004
+title: KeyDis keylogger string cluster
+status: experimental
+author: Elidio Colonna
+created: 2026-10-27
+modified: 2026-12-05
+platform: file
+severity: high
+description: >-
+  YARA rule for the examined KeyDis build: a small PE that combines the Discord
+  channel-messages API path, a bot authorization header format, its hard-coded RC4 key
+  and an XTEA debug format string.
+attack: [T1056.001, T1567]
+intel:
+  malware: [KeyDis]
+data_sources:
+  - Files on disk or in a sample repository (YARA scan)
+false_positives:
+  - Discord bot tooling that embeds the same API path and header (should not also carry the key and XTEA strings)
+references:
+  - https://theguardedkernel.be/articles/keydis/
+article: https://theguardedkernel.be/articles/keydis/
+test_data: synthetic

@@ -1,0 +1,40 @@
+name: DetectionFoundry - web server logs in Splunk
+priority: 20
+transformations:
+  # Apache/Nginx combined access logs, sourcetype access_combined (built-in extractions).
+  - id: splunk_web_access_source
+    type: add_condition
+    conditions:
+      sourcetype: access_combined
+    rule_conditions:
+      - type: logsource
+        category: webserver
+  - id: splunk_web_access_fields
+    type: field_name_mapping
+    mapping:
+      c-ip: clientip
+      cs-method: method
+      c-uri: uri
+      sc-status: status
+      sc-bytes: bytes
+      cs-user-agent: useragent
+    rule_conditions:
+      - type: logsource
+        category: webserver
+  # Apache error log (Splunk Add-on for Apache Web Server).
+  - id: splunk_apache_error_source
+    type: add_condition
+    conditions:
+      sourcetype: 'apache:error'
+    rule_conditions:
+      - type: logsource
+        product: apache
+        service: error
+  - id: splunk_apache_error_fields
+    type: field_name_mapping
+    mapping:
+      message: _raw
+    rule_conditions:
+      - type: logsource
+        product: apache
+        service: error

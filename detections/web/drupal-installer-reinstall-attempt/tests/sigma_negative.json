@@ -1,0 +1,29 @@
+[
+  {
+    "timestamp": "2026-11-19T18:00:00Z",
+    "c-ip": "198.51.100.10",
+    "cs-method": "GET",
+    "c-uri": "/core/install.php",
+    "sc-status": 200,
+    "sc-bytes": 2210,
+    "cs-user-agent": "Mozilla/5.0"
+  },
+  {
+    "timestamp": "2026-11-19T18:01:30Z",
+    "c-ip": "198.51.100.10",
+    "cs-method": "POST",
+    "c-uri": "/user/login?destination=/node/12",
+    "sc-status": 303,
+    "sc-bytes": 0,
+    "cs-user-agent": "Mozilla/5.0"
+  },
+  {
+    "timestamp": "2026-11-19T18:02:44Z",
+    "c-ip": "198.51.100.11",
+    "cs-method": "GET",
+    "c-uri": "/node/42?langcode=nl",
+    "sc-status": 200,
+    "sc-bytes": 18233,
+    "cs-user-agent": "Mozilla/5.0"
+  }
+]

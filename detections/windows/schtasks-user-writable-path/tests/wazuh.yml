@@ -1,0 +1,23 @@
+cases:
+  - name: task runs updater.exe from AppData every 15 minutes
+    log_format: json
+    location: EventChannel
+    event:
+      win:
+        system: {providerName: Microsoft-Windows-Sysmon, eventID: "1", channel: Microsoft-Windows-Sysmon/Operational, severityValue: INFORMATION, computer: ws-hr04.corp.local}
+        eventdata:
+          image: 'C:\\Windows\\System32\\schtasks.exe'
+          commandLine: 'schtasks /create /sc minute /mo 15 /tn \"OneDrive Standalone Update\" /tr \"C:\\Users\\k.janssens\\AppData\\Roaming\\Microsoft\\updater.exe\" /f'
+          parentImage: 'C:\\Users\\k.janssens\\AppData\\Local\\Temp\\setup_4f1.exe'
+    expect: 100130
+  - name: backup task in Program Files
+    log_format: json
+    location: EventChannel
+    event:
+      win:
+        system: {providerName: Microsoft-Windows-Sysmon, eventID: "1", channel: Microsoft-Windows-Sysmon/Operational, severityValue: INFORMATION, computer: srv-app03.corp.local}
+        eventdata:
+          image: 'C:\\Windows\\System32\\schtasks.exe'
+          commandLine: 'schtasks /create /sc daily /st 02:00 /tn \"Backup\\Nightly\" /tr \"C:\\Program Files\\Veeam\\Endpoint Backup\\Veeam.EndPoint.Manager.exe /backup\" /ru SYSTEM'
+          parentImage: 'C:\\Windows\\System32\\msiexec.exe'
+    expect: null

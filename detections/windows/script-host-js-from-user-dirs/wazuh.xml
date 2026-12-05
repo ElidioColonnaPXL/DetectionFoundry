@@ -1,0 +1,15 @@
+<!-- DF-0005 Windows Script Host runs JavaScript from Downloads or Temp. Requires Sysmon Event ID 1. -->
+<group name="detectionfoundry,windows,sysmon,execution,">
+  <rule id="100050" level="10">
+    <if_group>sysmon_event1</if_group>
+    <field name="win.eventdata.image" type="pcre2">(?i)\\[wc]script\.exe$</field>
+    <field name="win.eventdata.commandLine" type="pcre2">(?i)\.jse?(\\?["']|\s|$)</field>
+    <field name="win.eventdata.commandLine" type="pcre2">(?i)\\+(Downloads|AppData\\+Local\\+Temp)\\+</field>
+    <description>DF-0005: Windows Script Host ran a JavaScript file from Downloads or Temp: $(win.eventdata.commandLine)</description>
+    <options>no_full_log</options>
+    <mitre>
+      <id>T1059.007</id>
+      <id>T1204.002</id>
+    </mitre>
+  </rule>
+</group>

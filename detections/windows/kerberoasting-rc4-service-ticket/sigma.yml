@@ -1,0 +1,32 @@
+title: Kerberos Service Ticket Requested With RC4 Encryption
+id: 5e0c9a14-7b3d-4f61-8a2c-1d9e6b4f7a07
+status: experimental
+description: |
+  Detects successful Kerberos service ticket requests (4769) that use RC4-HMAC (0x17) for a
+  service name that is not a computer account or krbtgt. Kerberoasting tools ask for RC4 because
+  those tickets crack offline far faster than AES tickets.
+references:
+  - https://attack.mitre.org/techniques/T1558/003/
+  - https://theguardedkernel.be/articles/deceptive-click-fakeupdates/
+author: Elidio Colonna (The Guarded Kernel)
+date: 2026-11-02
+modified: 2026-12-05
+tags:
+  - attack.credential-access
+  - attack.t1558.003
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID: 4769
+    TicketEncryptionType: '0x17'
+    Status: '0x0'
+  filter_machine_accounts:
+    ServiceName|endswith: '$'
+  filter_krbtgt:
+    ServiceName: 'krbtgt'
+  condition: selection and not 1 of filter_*
+falsepositives:
+  - Legacy applications or service accounts restricted to RC4
+level: medium

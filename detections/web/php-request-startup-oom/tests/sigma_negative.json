@@ -1,0 +1,16 @@
+[
+  {
+    "timestamp": "2026-10-28T08:42:59.401000Z",
+    "module": "php:warn",
+    "pid": "145",
+    "client": "192.168.72.1:51234",
+    "message": "PHP Warning:  PHP Request Startup: Input variables exceeded 1000. To increase the limit change max_input_vars in php.ini. in Unknown on line 0"
+  },
+  {
+    "timestamp": "2026-10-28T10:15:02.118000Z",
+    "module": "php:error",
+    "pid": "201",
+    "client": "10.20.1.14:50122",
+    "message": "PHP Fatal error:  Allowed memory size of 134217728 bytes exhausted (tried to allocate 65536 bytes) in /var/www/html/reports/export.php on line 212"
+  }
+]

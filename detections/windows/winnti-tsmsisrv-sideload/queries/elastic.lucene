@@ -1,0 +1,1 @@
+process.executable.caseless:*\\svchost.exe AND (file.path:(*\\TSMSISrv.dll OR *\\TSVIPSrv.dll))

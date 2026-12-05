@@ -1,0 +1,9 @@
+[
+  {
+    "timestamp": "2026-10-28T08:42:59.466137Z",
+    "module": "php:error",
+    "pid": "145",
+    "client": "192.168.72.1:51234",
+    "message": "PHP Fatal error:  Allowed memory size of 134217728 bytes exhausted (tried to allocate 20480 bytes) in Unknown on line 0"
+  }
+]
