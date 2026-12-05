@@ -1,0 +1,4 @@
+{
+  "5c0f7a5e-1111-4a2b-9c3d-000000000001": {"info": "Fixture campaign exploiting CVE-2026-90001", "date": "2026-11-26", "timestamp": "1795651200", "analysis": "2", "threat_level_id": "1", "Orgc": {"name": "Fixture CERT", "uuid": "5c0f7a5e-1111-4a2b-9c3d-0000000000ff"}, "Tag": []},
+  "5c0f7a5e-1111-4a2b-9c3d-000000000002": {"info": "Old event, outside the window", "date": "2020-01-01", "timestamp": "1577836800", "analysis": "2", "threat_level_id": "3", "Orgc": {"name": "Fixture CERT", "uuid": "5c0f7a5e-1111-4a2b-9c3d-0000000000ff"}, "Tag": []}
+}

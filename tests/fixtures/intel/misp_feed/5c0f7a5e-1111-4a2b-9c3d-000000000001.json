@@ -1,0 +1,14 @@
+{"Event": {
+  "uuid": "5c0f7a5e-1111-4a2b-9c3d-000000000001",
+  "info": "Fixture campaign exploiting CVE-2026-90001",
+  "date": "2026-11-26",
+  "Tag": [{"name": "tlp:clear"}, {"name": "misp-galaxy:threat-actor=\"Fixture Panda\""}],
+  "Attribute": [
+    {"type": "vulnerability", "category": "External analysis", "value": "CVE-2026-90001"},
+    {"type": "ip-dst", "category": "Network activity", "value": "203.0.113.10",
+     "Tag": [{"name": "misp-galaxy:mitre-attack-pattern=\"Exploit Public-Facing Application - T1190\""}]}
+  ],
+  "Object": [
+    {"name": "file", "Attribute": [{"type": "filename", "value": "shell.php", "Tag": [{"name": "misp-galaxy:malpedia=\"Fixture Webshell\""}]}]}
+  ]
+}}

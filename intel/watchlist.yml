@@ -1,0 +1,30 @@
+# Which vulnerabilities matter to this library.
+#
+# A KEV entry is "relevant" when its vendor/product matches one of these entries, i.e. the
+# library has (or should have) telemetry for it. `generic` lists detections that catch common
+# post-exploitation behaviour for that kind of product even without a CVE-specific rule.
+# Matching is case-insensitive regex against "<vendorProject> <product>".
+
+watch:
+  - name: Web applications and CMS on Linux
+    platform: web
+    match: '(drupal|wordpress|joomla|typo3|magento|php|apache http server|nginx|geoserver|roller|confluence|jira|gitlab|moodle|craft cms|vbulletin)'
+    generic: [DF-0010]
+  - name: Web-facing file transfer and collaboration servers
+    platform: web
+    match: '(rejetto|moveit|goanywhere|crushftp|cleo|wing ftp|sharepoint|exchange server|mitel|micollab|zimbra|roundcube)'
+    # DF-0010 only sees Linux hosts. A Windows "w3wp/java spawns a shell" rule is the obvious next detection.
+    generic: [DF-0010]
+  - name: Linux remote access
+    platform: linux
+    match: '(openssh|sudo|polkit|linux kernel|glibc)'
+    generic: []
+  - name: Windows endpoints and servers
+    platform: windows
+    match: '(microsoft windows|win32k|windows smb|windows kernel|active directory|kerberos|print spooler|ntlm|mshtml|office|outlook)'
+    generic: [DF-0006, DF-0012, DF-0013]
+
+report:
+  recent_days: 120          # KEV entries added in this window are listed in the report
+  issue_min_priority: 60    # open a GitHub issue for gaps added in that window at or above this priority
+  max_issues_per_run: 5
