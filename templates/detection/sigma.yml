@@ -1,0 +1,23 @@
+title: Short Title In Title Case
+id: SIGMA_UUID
+status: experimental
+description: |
+  What this rule detects, in one or two sentences.
+references:
+  - https://example.org/advisory-or-report
+author: Elidio Colonna (The Guarded Kernel)
+date: YYYY-MM-DD
+tags:
+  - attack.execution          # tactic(s)
+  - attack.t0000              # must match `attack` in detection.yml
+  # - cve.YYYY-NNNNN          # must match `cves` in detection.yml
+logsource:
+  category: process_creation  # see docs/field-mappings.md for what each platform supports
+  product: windows
+detection:
+  selection:
+    Image|endswith: '\example.exe'
+  condition: selection
+falsepositives:
+  - What benign activity looks the same
+level: medium

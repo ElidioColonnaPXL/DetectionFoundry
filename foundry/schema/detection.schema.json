@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "DetectionFoundry detection metadata (detection.yml)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "title", "status", "author", "created", "platform", "severity", "description", "attack", "data_sources", "false_positives"],
+  "properties": {
+    "id": {"type": "string", "pattern": "^DF-[0-9]{4}$", "description": "Stable library ID, e.g. DF-0001."},
+    "title": {"type": "string", "minLength": 8},
+    "status": {"enum": ["experimental", "test", "stable", "deprecated"]},
+    "author": {"type": "string"},
+    "created": {"type": "string", "format": "date"},
+    "modified": {"type": "string", "format": "date"},
+    "platform": {"enum": ["windows", "linux", "web", "file"]},
+    "severity": {"enum": ["informational", "low", "medium", "high", "critical"]},
+    "description": {"type": "string", "minLength": 20},
+    "attack": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"type": "string", "pattern": "^T[0-9]{4}(\\.[0-9]{3})?$"}
+    },
+    "cves": {
+      "type": "array",
+      "items": {"type": "string", "pattern": "^CVE-[0-9]{4}-[0-9]{4,}$"}
+    },
+    "intel": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "threat_actors": {"type": "array", "items": {"type": "string"}},
+        "malware": {"type": "array", "items": {"type": "string"}},
+        "misp_galaxy": {"type": "array", "items": {"type": "string", "pattern": "^misp-galaxy:[a-z0-9-]+=\".+\"$"}},
+        "misp_events": {"type": "array", "items": {"type": "string", "format": "uuid"}},
+        "kev": {"type": "boolean"}
+      }
+    },
+    "data_sources": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+    "false_positives": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+    "references": {"type": "array", "items": {"type": "string", "format": "uri"}},
+    "article": {"type": "string", "format": "uri"},
+    "test_data": {"enum": ["synthetic", "lab", "public-dataset"], "description": "Where the test events come from."},
+    "queries": {
+      "type": "object",
+      "description": "Per-target overrides of foundry.yml.",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "pipelines": {"type": "array", "items": {"type": "string"}},
+          "table": {"type": "string"},
+          "manual": {"type": "boolean"},
+          "reason": {"type": "string"}
+        },
+        "if": {"properties": {"manual": {"const": true}}, "required": ["manual"]},
+        "then": {"required": ["reason"]}
+      }
+    }
+  }
+}

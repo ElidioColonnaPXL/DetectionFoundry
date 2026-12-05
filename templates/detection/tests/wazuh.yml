@@ -1,0 +1,25 @@
+# Wazuh replay cases: python -m foundry wazuh-test --only DF-XXXX   (format: foundry/wazuh_check.py, docs/testing.md)
+# Windows events are replayed as JSON in the shape Wazuh stores eventchannel data: backslashes are
+# doubled and quotes inside values appear as \". Text logs (auth.log, access.log) use `location`
+# and a raw `event:` line instead.
+cases:
+  - name: malicious example
+    log_format: json
+    location: EventChannel
+    event:
+      win:
+        system: {providerName: Microsoft-Windows-Sysmon, eventID: "1", channel: Microsoft-Windows-Sysmon/Operational, severityValue: INFORMATION, computer: ws01.corp.local}
+        eventdata:
+          image: 'C:\\Users\\alice\\Downloads\\example.exe'
+          commandLine: 'example.exe --malicious'
+    expect: WAZUH_ID
+  - name: benign lookalike
+    log_format: json
+    location: EventChannel
+    event:
+      win:
+        system: {providerName: Microsoft-Windows-Sysmon, eventID: "1", channel: Microsoft-Windows-Sysmon/Operational, severityValue: INFORMATION, computer: ws01.corp.local}
+        eventdata:
+          image: 'C:\\Windows\\System32\\notepad.exe'
+          commandLine: 'notepad.exe'
+    expect: null

@@ -1,0 +1,7 @@
+[
+  {
+    "timestamp": "YYYY-MM-DDT10:00:00Z",
+    "Image": "C:\\Windows\\System32\\notepad.exe",
+    "CommandLine": "notepad.exe"
+  }
+]

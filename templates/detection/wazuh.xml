@@ -1,0 +1,13 @@
+<!-- DF-XXXX: one line on what this rule detects and what logs it needs.
+     This detection owns Wazuh rule IDs WAZUH_ID..WAZUH_LAST. See docs/wazuh.md for the patterns
+     that work (if_sid lists, if_group, two-rule pattern when a built-in rule matches first). -->
+<group name="detectionfoundry,PLATFORM,attack,">
+  <rule id="WAZUH_ID" level="10">
+    <if_group>sysmon_event1</if_group>
+    <field name="win.eventdata.image" type="pcre2">(?i)\\+example\.exe$</field>
+    <description>DF-XXXX: what happened on $(win.system.computer)</description>
+    <mitre>
+      <id>T0000</id>
+    </mitre>
+  </rule>
+</group>

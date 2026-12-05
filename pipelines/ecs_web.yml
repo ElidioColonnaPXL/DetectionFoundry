@@ -1,0 +1,24 @@
+name: DetectionFoundry - web server logs in Elastic (ECS)
+priority: 20
+transformations:
+  # Filebeat / Elastic Agent Apache and Nginx integrations, access fileset.
+  - id: ecs_web_access_fields
+    type: field_name_mapping
+    mapping:
+      c-ip: source.ip
+      cs-method: http.request.method
+      c-uri: url.original
+      sc-status: http.response.status_code
+      sc-bytes: http.response.body.bytes
+      cs-user-agent: user_agent.original
+    rule_conditions:
+      - type: logsource
+        category: webserver
+  - id: ecs_apache_error_dataset
+    type: add_condition
+    conditions:
+      event.dataset: apache.error
+    rule_conditions:
+      - type: logsource
+        product: apache
+        service: error

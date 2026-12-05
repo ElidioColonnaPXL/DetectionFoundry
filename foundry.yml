@@ -1,0 +1,43 @@
+# DetectionFoundry global configuration.
+# Each target is a query language that Sigma rules are converted into.
+# Pipelines are chosen by the detection's `platform` (windows, linux, web).
+# A detection can override any of this in the `queries:` block of its detection.yml.
+
+author: Elidio Colonna
+repository_url: https://github.com/ElidioColonnaPXL/DetectionFoundry
+
+attack:
+  # MITRE ATT&CK Enterprise STIX bundle, used to validate technique IDs and build the coverage map.
+  stix_url: https://raw.githubusercontent.com/mitre-attack/attack-stix-data/master/enterprise-attack/enterprise-attack.json
+  cache: .cache/enterprise-attack.json
+
+targets:
+  splunk:
+    label: Splunk SPL
+    short: SPL
+    backend: splunk
+    output: queries/splunk.spl
+    pipelines:
+      windows: [sysmon, splunk_windows]
+      linux: [pipelines/splunk_linux.yml]
+      web: [pipelines/splunk_web.yml]
+
+  sentinel:
+    label: Microsoft Sentinel / Defender XDR (KQL)
+    short: KQL
+    backend: kusto
+    output: queries/sentinel.kql
+    pipelines:
+      windows: [microsoft_xdr]
+      linux: [sentinel_asim]
+      web: [sentinel_asim]
+
+  elastic:
+    label: Elastic (Lucene, ECS fields)
+    short: Elastic
+    backend: lucene
+    output: queries/elastic.lucene
+    pipelines:
+      windows: [ecs_windows]
+      linux: [pipelines/ecs_linux.yml]
+      web: [pipelines/ecs_web.yml]

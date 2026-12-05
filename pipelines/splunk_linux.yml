@@ -1,0 +1,29 @@
+name: DetectionFoundry - Linux sources in Splunk
+priority: 20
+transformations:
+  # Sysmon for Linux through the Splunk Add-on for Sysmon for Linux keeps Sysmon field names.
+  - id: splunk_linux_process_source
+    type: add_condition
+    conditions:
+      sourcetype: 'sysmon:linux'
+    rule_conditions:
+      - type: logsource
+        product: linux
+        category: process_creation
+  # sshd messages in /var/log/auth.log or /var/log/secure (Splunk Add-on for Unix and Linux).
+  - id: splunk_linux_sshd_source
+    type: add_condition
+    conditions:
+      sourcetype: linux_secure
+    rule_conditions:
+      - type: logsource
+        product: linux
+        service: sshd
+  - id: splunk_linux_sshd_fields
+    type: field_name_mapping
+    mapping:
+      message: _raw
+    rule_conditions:
+      - type: logsource
+        product: linux
+        service: sshd
