@@ -1,0 +1,9 @@
+// Manual KQL for Microsoft Sentinel (Syslog via the Azure Monitor Agent).
+// Keep the list of passwordless accounts in a watchlist named "PasswordlessAccounts" (column: Account).
+let PasswordlessAccounts = _GetWatchlist("PasswordlessAccounts") | project Account = tostring(Account);
+Syslog
+| where ProcessName == "sshd" and SyslogMessage startswith "Accepted password for "
+| extend Account = extract(@"^Accepted password for (\S+) from", 1, SyslogMessage),
+         SourceIp = extract(@" from (\S+) port ", 1, SyslogMessage)
+| where Account in (PasswordlessAccounts)
+| project TimeGenerated, Computer, Account, SourceIp, SyslogMessage

@@ -1,0 +1,31 @@
+title: PHP Memory Exhausted During Request Startup
+id: 2b9d4e6f-1a3c-4d5e-8f70-9a1b2c3d4e09
+status: experimental
+description: |
+  Detects PHP fatal "Allowed memory size ... exhausted" errors that occur "in Unknown on line 0",
+  i.e. before any script code ran, while PHP was still building the request. Exploitation of
+  CVE-2026-109618 (PHP2Shell) deliberately triggers this OOM with crafted multipart requests.
+references:
+  - https://theguardedkernel.be/articles/inside-php2shell-multipart-oom-reverse-shell/
+  - https://github.com/php/php-src/security/advisories/GHSA-w8hw-w9fx-j79w
+author: Elidio Colonna (The Guarded Kernel)
+date: 2026-11-07
+modified: 2026-12-05
+tags:
+  - attack.initial-access
+  - attack.t1190
+  - cve.2026-109618
+logsource:
+  product: apache
+  service: error
+  definition: 'Apache error.log lines; the parser exposes the free-text part as "message".'
+detection:
+  selection:
+    message|contains|all:
+      - 'Allowed memory size of'
+      - 'exhausted'
+      - 'in Unknown on line 0'
+  condition: selection
+falsepositives:
+  - Legitimate oversized uploads on servers with a low memory_limit
+level: high

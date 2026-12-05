@@ -1,0 +1,13 @@
+cases:
+  - name: SSHole bypass login for adminsvc
+    location: /var/log/messages
+    event: 'Nov  6 11:27:08 jumpbox sshd[2211]: Accepted password for adminsvc from 192.168.72.1 port 61351 ssh2'
+    expect: 100110
+  - name: key-based login for adminsvc
+    location: /var/log/messages
+    event: 'Nov  6 09:02:44 jumpbox sshd[1980]: Accepted publickey for adminsvc from 10.0.0.15 port 50022 ssh2: ED25519 SHA256:3x4mpl3'
+    expect: null
+  - name: password login for a normal account
+    location: /var/log/messages
+    event: 'Nov  6 09:10:12 jumpbox sshd[1991]: Accepted password for elidio from 10.0.0.15 port 50110 ssh2'
+    expect: null

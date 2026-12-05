@@ -1,0 +1,10 @@
+// Manual KQL for Defender XDR / Sentinel. MDE records sampled process handle opens as OpenProcessApiCall.
+DeviceEvents
+| where ActionType == "OpenProcessApiCall"
+| where FileName =~ "lsass.exe"
+| extend DesiredAccess = tolong(parse_json(AdditionalFields).DesiredAccess)
+| where binary_and(DesiredAccess, 0x10) == 0x10          // PROCESS_VM_READ
+| where not(InitiatingProcessFolderPath startswith @"C:\ProgramData\Microsoft\Windows Defender\Platform\")
+| where InitiatingProcessFileName !in~ ("wininit.exe", "csrss.exe", "lsm.exe", "WmiPrvSE.exe")
+| project Timestamp, DeviceName, InitiatingProcessAccountName, InitiatingProcessFolderPath,
+          InitiatingProcessCommandLine, InitiatingProcessSHA256, DesiredAccess

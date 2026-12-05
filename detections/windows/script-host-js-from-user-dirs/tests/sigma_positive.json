@@ -1,0 +1,20 @@
+[
+  {
+    "EventID": 1,
+    "UtcTime": "2026-10-15 19:55:48.902",
+    "Computer": "CYM-DEN-W10-042.cymbal.corp",
+    "Image": "C:\\Windows\\System32\\WScript.exe",
+    "CommandLine": "\"C:\\Windows\\System32\\WScript.exe\" \"C:\\Users\\marcus.vance\\AppData\\Local\\Temp\\Temp1_ChromeSetup_v124.zip\\ChromeSetup.js\"",
+    "ParentImage": "C:\\Windows\\explorer.exe",
+    "User": "CYMBAL\\marcus.vance"
+  },
+  {
+    "EventID": 1,
+    "UtcTime": "2026-10-15 20:01:12.410",
+    "Computer": "CYM-DEN-W10-043.cymbal.corp",
+    "Image": "C:\\Windows\\System32\\cscript.exe",
+    "CommandLine": "cscript.exe //nologo C:\\Users\\anna.k\\Downloads\\Update_Chrome.js",
+    "ParentImage": "C:\\Windows\\System32\\cmd.exe",
+    "User": "CYMBAL\\anna.k"
+  }
+]

@@ -1,0 +1,11 @@
+[
+  {
+    "timestamp": "2026-11-06T11:27:08Z",
+    "host": "jumpbox",
+    "program": "sshd",
+    "pid": "2211",
+    "user": "adminsvc",
+    "src_ip": "192.168.72.1",
+    "message": "Accepted password for adminsvc from 192.168.72.1 port 61351 ssh2"
+  }
+]

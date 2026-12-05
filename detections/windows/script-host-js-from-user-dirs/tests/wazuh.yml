@@ -1,0 +1,23 @@
+cases:
+  - name: FAKEUPDATES ChromeSetup.js opened from a ZIP
+    log_format: json
+    location: EventChannel
+    event:
+      win:
+        system: {providerName: Microsoft-Windows-Sysmon, eventID: "1", channel: Microsoft-Windows-Sysmon/Operational, severityValue: INFORMATION, computer: CYM-DEN-W10-042.cymbal.corp}
+        eventdata:
+          image: 'C:\\Windows\\System32\\WScript.exe'
+          commandLine: '\"C:\\Windows\\System32\\WScript.exe\" \"C:\\Users\\marcus.vance\\AppData\\Local\\Temp\\Temp1_ChromeSetup_v124.zip\\ChromeSetup.js\"'
+          parentImage: 'C:\\Windows\\explorer.exe'
+    expect: 100050
+  - name: logon script from NETLOGON
+    log_format: json
+    location: EventChannel
+    event:
+      win:
+        system: {providerName: Microsoft-Windows-Sysmon, eventID: "1", channel: Microsoft-Windows-Sysmon/Operational, severityValue: INFORMATION, computer: CYM-DEN-W10-042.cymbal.corp}
+        eventdata:
+          image: 'C:\\Windows\\System32\\wscript.exe'
+          commandLine: '\"C:\\Windows\\System32\\WScript.exe\" \"\\\\cymbal.corp\\NETLOGON\\map-drives.js\"'
+          parentImage: 'C:\\Windows\\System32\\userinit.exe'
+    expect: null

@@ -1,0 +1,31 @@
+id: DF-0005
+title: Windows Script Host runs JavaScript from Downloads or Temp
+status: experimental
+author: Elidio Colonna
+created: 2026-11-02
+modified: 2026-12-05
+platform: windows
+severity: medium
+description: >-
+  wscript.exe or cscript.exe executes a .js or .jse file from a Downloads folder or from
+  a Temp folder that Explorer uses when a ZIP is opened. Fake browser updates such as
+  FAKEUPDATES (SocGholish) deliver a ZIP containing a JavaScript dropper that the user
+  double-clicks.
+attack: [T1059.007, T1204.002]
+intel:
+  malware: [FAKEUPDATES, SocGholish]
+  misp_galaxy:
+    - misp-galaxy:malpedia="FAKEUPDATES"
+data_sources:
+  - Sysmon Event ID 1 (Process creation)
+  - Defender for Endpoint DeviceProcessEvents
+  - Windows Security 4688 with command line auditing
+false_positives:
+  - Internal JavaScript utilities distributed by mail or intranet download
+  - Software installers that ship .js helpers and run them from Temp
+references:
+  - https://theguardedkernel.be/articles/deceptive-click-fakeupdates/
+  - https://cloud.google.com/blog/topics/threat-intelligence/head-fake-tackling-disruptive-ransomware-attacks
+  - https://attack.mitre.org/techniques/T1059/007/
+article: https://theguardedkernel.be/articles/deceptive-click-fakeupdates/
+test_data: synthetic

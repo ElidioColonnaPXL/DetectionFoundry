@@ -1,0 +1,13 @@
+<!-- DF-0003 Discord DNS query from a Downloads or Temp directory. Requires Sysmon Event ID 22. -->
+<group name="detectionfoundry,windows,sysmon,exfiltration,">
+  <rule id="100030" level="7">
+    <if_group>sysmon_event_22</if_group>
+    <field name="win.eventdata.queryName" type="pcre2">(?i)^discord\.com\.?$</field>
+    <field name="win.eventdata.image" type="pcre2">(?i)\\+(Downloads|AppData\\+Local\\+Temp)\\+</field>
+    <description>DF-0003: $(win.eventdata.image) resolved discord.com from a Downloads or Temp folder (possible Discord API exfiltration)</description>
+    <options>no_full_log</options>
+    <mitre>
+      <id>T1567</id>
+    </mitre>
+  </rule>
+</group>

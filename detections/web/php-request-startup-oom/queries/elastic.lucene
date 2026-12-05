@@ -1,0 +1,1 @@
+event.dataset:apache.error AND (message:*Allowed\ memory\ size\ of* AND message:*exhausted* AND message:*in\ Unknown\ on\ line\ 0*)

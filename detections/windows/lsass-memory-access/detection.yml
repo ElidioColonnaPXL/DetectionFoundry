@@ -1,0 +1,27 @@
+id: DF-0012
+title: Suspicious process opens LSASS memory
+status: experimental
+author: Elidio Colonna
+created: 2026-12-05
+platform: windows
+severity: high
+description: >-
+  A process opens lsass.exe with access rights used to read its memory, or with a call
+  stack through dbghelp/dbgcore (MiniDumpWriteDump). This is how Mimikatz, procdump,
+  comsvcs.dll MiniDump and most credential dumpers get NTLM hashes and Kerberos tickets.
+  Security products and system components that touch LSASS are excluded.
+attack: [T1003.001]
+data_sources:
+  - Sysmon Event ID 10 (ProcessAccess) with a TargetImage lsass.exe include rule
+  - Defender for Endpoint DeviceEvents (OpenProcessApiCall)
+false_positives:
+  - EDR, antivirus and backup agents not yet in the filter
+  - Administrators troubleshooting with Task Manager or procdump (should be rare and announced)
+references:
+  - https://attack.mitre.org/techniques/T1003/001/
+  - https://learn.microsoft.com/en-us/windows/win32/procthread/process-security-and-access-rights
+test_data: synthetic
+queries:
+  sentinel:
+    manual: true
+    reason: The Defender XDR pipeline has no process_access mapping; MDE exposes it as DeviceEvents OpenProcessApiCall.

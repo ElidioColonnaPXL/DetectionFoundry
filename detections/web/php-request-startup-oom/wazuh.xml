@@ -1,0 +1,12 @@
+<!-- DF-0009 PHP memory exhausted during request startup. Requires the Apache error log. -->
+<group name="detectionfoundry,web,apache,php,">
+  <rule id="100090" level="12">
+    <if_sid>30301</if_sid>
+    <match>Allowed memory size of</match>
+    <regex type="pcre2">exhausted .* in Unknown on line 0</regex>
+    <description>DF-0009: PHP ran out of memory before script execution (request startup) for client $(srcip): possible PHP2Shell CVE-2026-109618 trigger</description>
+    <mitre>
+      <id>T1190</id>
+    </mitre>
+  </rule>
+</group>

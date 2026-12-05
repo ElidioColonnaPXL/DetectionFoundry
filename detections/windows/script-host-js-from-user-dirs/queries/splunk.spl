@@ -1,0 +1,1 @@
+source="WinEventLog:Microsoft-Windows-Sysmon/Operational" EventCode=1 Image IN ("*\\wscript.exe", "*\\cscript.exe") CommandLine IN ("*.js\"*", "*.js'*", "*.jse*") OR CommandLine="*.js" CommandLine IN ("*\\Downloads\\*", "*\\AppData\\Local\\Temp\\*")

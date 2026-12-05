@@ -1,0 +1,25 @@
+cases:
+  - name: RC4 ticket for a user-account SPN
+    log_format: json
+    location: EventChannel
+    event:
+      win:
+        system: {providerName: Microsoft-Windows-Security-Auditing, eventID: "4769", channel: Security, severityValue: AUDIT_SUCCESS, computer: CYM-DC-01.cymbal.corp}
+        eventdata: {targetUserName: marcus.vance@CYMBAL.CORP, serviceName: svc_sql, ticketEncryptionType: "0x17", ipAddress: "::ffff:10.240.32.115", status: "0x0"}
+    expect: 100070
+  - name: RC4 ticket for a computer account
+    log_format: json
+    location: EventChannel
+    event:
+      win:
+        system: {providerName: Microsoft-Windows-Security-Auditing, eventID: "4769", channel: Security, severityValue: AUDIT_SUCCESS, computer: CYM-DC-01.cymbal.corp}
+        eventdata: {targetUserName: CYM-FS-01$@CYMBAL.CORP, serviceName: CYM-DC-01$, ticketEncryptionType: "0x17", ipAddress: "::ffff:10.240.40.5", status: "0x0"}
+    expect: null
+  - name: AES ticket for the same SPN
+    log_format: json
+    location: EventChannel
+    event:
+      win:
+        system: {providerName: Microsoft-Windows-Security-Auditing, eventID: "4769", channel: Security, severityValue: AUDIT_SUCCESS, computer: CYM-DC-01.cymbal.corp}
+        eventdata: {targetUserName: marcus.vance@CYMBAL.CORP, serviceName: svc_sql, ticketEncryptionType: "0x12", ipAddress: "::ffff:10.240.32.120", status: "0x0"}
+    expect: null

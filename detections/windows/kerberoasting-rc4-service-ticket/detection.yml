@@ -1,0 +1,29 @@
+id: DF-0007
+title: Kerberos service ticket requested with RC4 encryption
+status: experimental
+author: Elidio Colonna
+created: 2026-11-02
+modified: 2026-12-05
+platform: windows
+severity: medium
+description: >-
+  A domain controller issues a Kerberos service ticket (event 4769) encrypted with
+  RC4-HMAC (0x17) for a user-account SPN. Kerberoasting tools request RC4 tickets because
+  they are much faster to crack offline than AES tickets. In the FAKEUPDATES intrusion, a
+  TGS request for an MSSQLSvc SPN preceded the use of a service account.
+attack: [T1558.003]
+data_sources:
+  - Windows Security Event 4769 on domain controllers (Audit Kerberos Service Ticket Operations)
+false_positives:
+  - Legacy applications or service accounts that only support RC4
+  - Trusts or old clients (pre-2008) that negotiate RC4
+references:
+  - https://theguardedkernel.be/articles/deceptive-click-fakeupdates/
+  - https://attack.mitre.org/techniques/T1558/003/
+  - https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4769
+article: https://theguardedkernel.be/articles/deceptive-click-fakeupdates/
+test_data: synthetic
+queries:
+  sentinel:
+    manual: true
+    reason: 4769 fields such as TicketEncryptionType live in SecurityEvent.EventData XML, so the query must parse it.

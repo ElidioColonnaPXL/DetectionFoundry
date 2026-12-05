@@ -1,0 +1,1 @@
+(dns.question.name:(discord.com OR discord.com.)) AND (process.executable.caseless:(*\\Downloads\\* OR *\\AppData\\Local\\Temp\\*))

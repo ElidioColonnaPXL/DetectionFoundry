@@ -1,0 +1,30 @@
+id: DF-0009
+title: PHP memory exhausted during request startup
+status: experimental
+author: Elidio Colonna
+created: 2026-11-07
+modified: 2026-12-05
+platform: web
+severity: high
+description: >-
+  PHP logs "Allowed memory size of N bytes exhausted ... in Unknown on line 0", which
+  means the memory limit was hit before any script line ran, while PHP was still parsing
+  the request (for example a huge multipart body). This is how CVE-2026-109618 is
+  triggered: the OOM exit leaves request data half-initialised.
+attack: [T1190]
+cves: [CVE-2026-109618]
+data_sources:
+  - Apache error log (mod_php or php-fpm proxied errors)
+  - PHP-FPM error log
+false_positives:
+  - Legitimate oversized uploads on servers with a low memory_limit
+  - Forms with thousands of fields that exceed max_input_vars and memory together
+references:
+  - https://theguardedkernel.be/articles/inside-php2shell-multipart-oom-reverse-shell/
+  - https://github.com/php/php-src/security/advisories/GHSA-w8hw-w9fx-j79w
+article: https://theguardedkernel.be/articles/inside-php2shell-multipart-oom-reverse-shell/
+test_data: synthetic
+queries:
+  sentinel:
+    manual: true
+    reason: Apache error logs have no standard Sentinel table or ASIM schema; the query targets a custom table.

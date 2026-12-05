@@ -1,0 +1,52 @@
+title: Script Host Launches PowerShell That Downloads and Starts a File
+id: 8b1d3a7e-2f44-4c6b-a0e1-9c7d5e3f2a06
+status: experimental
+description: |
+  Detects wscript.exe or cscript.exe starting PowerShell whose command line both downloads
+  content (Invoke-WebRequest, WebClient, BITS) and executes something (Start-Process,
+  Invoke-Expression). This is the hand-off from a JavaScript dropper to its next stage, as seen
+  in FAKEUPDATES/SocGholish intrusions.
+references:
+  - https://theguardedkernel.be/articles/deceptive-click-fakeupdates/
+author: Elidio Colonna (The Guarded Kernel)
+date: 2026-11-02
+modified: 2026-12-05
+tags:
+  - attack.execution
+  - attack.command-and-control
+  - attack.t1059.001
+  - attack.t1105
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_parent:
+    ParentImage|endswith:
+      - '\wscript.exe'
+      - '\cscript.exe'
+  selection_child:
+    Image|endswith:
+      - '\powershell.exe'
+      - '\pwsh.exe'
+  selection_download:
+    CommandLine|contains:
+      - 'Invoke-WebRequest'
+      - 'iwr '
+      - 'Net.WebClient'
+      - 'DownloadFile'
+      - 'DownloadString'
+      - 'Start-BitsTransfer'
+      - 'Invoke-RestMethod'
+      - 'irm '
+  selection_execute:
+    CommandLine|contains:
+      - 'Start-Process'
+      - 'saps '
+      - 'Invoke-Expression'
+      - 'iex '
+      - 'iex('
+      - '| iex'
+  condition: all of selection_*
+falsepositives:
+  - Legacy deployment scripts that bootstrap a PowerShell installer
+level: high

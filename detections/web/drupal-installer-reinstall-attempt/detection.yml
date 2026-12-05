@@ -1,0 +1,27 @@
+id: DF-0014
+title: Drupal installer used on an installed site
+status: experimental
+author: Elidio Colonna
+created: 2026-12-05
+platform: web
+severity: high
+description: >-
+  Requests drive Drupal's install.php through its installation steps (POST, or GET with
+  installer parameters such as profile= and langcode=). On a site that is already
+  installed this should never happen. CVE-2026-132165 lets an unauthenticated attacker
+  reinstall Drupal through the installer to take over the site or execute code; CISA
+  added it to the KEV catalog after exploitation from 19 November 2026.
+attack: [T1190]
+cves: [CVE-2026-132165]
+intel:
+  kev: true
+data_sources:
+  - Web server access logs in front of Drupal (Apache, Nginx, reverse proxy, WAF)
+false_positives:
+  - A genuine new installation or a staging rebuild
+  - Vulnerability scanners probing for exposed installers
+references:
+  - https://www.drupal.org/sa-core-2026-017
+  - https://www.cisa.gov/known-exploited-vulnerabilities-catalog
+  - https://www.drupal.org/docs/administering-a-drupal-site/security-in-drupal/securing-file-permissions-and-ownership
+test_data: synthetic

@@ -1,0 +1,16 @@
+// Manual KQL for Microsoft Sentinel (SecurityEvent via the Windows Security Events connector).
+// 4769 details such as TicketEncryptionType are only in the EventData XML, so parse it first.
+SecurityEvent
+| where EventID == 4769
+| extend EventXml = parse_xml(EventData)
+| mv-apply Data = EventXml.EventData.Data on (
+    summarize Fields = make_bag(bag_pack(tostring(Data["@Name"]), tostring(Data["#text"])))
+  )
+| extend TicketEncryptionType = tostring(Fields.TicketEncryptionType),
+         ServiceName = tostring(Fields.ServiceName),
+         RequestStatus = tostring(Fields.Status),
+         Requester = tostring(Fields.TargetUserName),
+         SourceIp = tostring(Fields.IpAddress)
+| where TicketEncryptionType == "0x17" and RequestStatus == "0x0"
+| where not(ServiceName endswith "$") and ServiceName !~ "krbtgt"
+| project TimeGenerated, Computer, Requester, ServiceName, SourceIp, TicketEncryptionType

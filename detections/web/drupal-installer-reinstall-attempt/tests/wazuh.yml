@@ -1,0 +1,17 @@
+cases:
+  - name: installer batch step POST
+    location: /var/log/apache2/access.log
+    event: '203.0.113.50 - - [19/Nov/2026:19:04:11 +0000] "POST /core/install.php?rewrite=ok&langcode=en&profile=standard&id=1&op=do_nojs HTTP/1.1" 200 5123 "-" "python-requests/2.32.3"'
+    expect: 100140
+  - name: installer GET with profile parameter
+    location: /var/log/apache2/access.log
+    event: '203.0.113.50 - - [19/Nov/2026:19:04:09 +0000] "GET /core/install.php?langcode=en&profile=standard HTTP/1.1" 200 8840 "-" "python-requests/2.32.3"'
+    expect: 100140
+  - name: plain visit to install.php (already-installed page)
+    location: /var/log/apache2/access.log
+    event: '198.51.100.10 - - [19/Nov/2026:18:00:00 +0000] "GET /core/install.php HTTP/1.1" 200 2210 "-" "Mozilla/5.0"'
+    expect: null
+  - name: node page with a langcode parameter
+    location: /var/log/apache2/access.log
+    event: '198.51.100.11 - - [19/Nov/2026:18:02:44 +0000] "GET /node/42?langcode=nl HTTP/1.1" 200 18233 "-" "Mozilla/5.0"'
+    expect: null

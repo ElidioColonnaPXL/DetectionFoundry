@@ -1,0 +1,26 @@
+id: DF-0010
+title: Web server process or account starts a shell or network tool
+status: experimental
+author: Elidio Colonna
+created: 2026-11-07
+modified: 2026-12-05
+platform: linux
+severity: high
+description: >-
+  A shell (sh, bash, dash) or a network relay tool (nc, ncat, socat) starts as a child of
+  Apache, Nginx or PHP-FPM, or under a web server account. This is what successful web
+  exploitation looks like on the host: in PHP2Shell the attacker received a www-data
+  reverse shell, and Drupal installer abuse (CVE-2026-132165) ends the same way.
+attack: [T1059.004, T1505.003]
+data_sources:
+  - Sysmon for Linux Event ID 1
+  - auditd execve records (Wazuh implementation)
+  - Elastic Defend / Auditbeat process events
+false_positives:
+  - PHP applications that call system() or exec() for legitimate tasks (mail delivery, image conversion)
+  - Control panels (cPanel, Plesk) that run maintenance scripts as the web user
+references:
+  - https://theguardedkernel.be/articles/inside-php2shell-multipart-oom-reverse-shell/
+  - https://attack.mitre.org/techniques/T1505/003/
+article: https://theguardedkernel.be/articles/inside-php2shell-multipart-oom-reverse-shell/
+test_data: synthetic

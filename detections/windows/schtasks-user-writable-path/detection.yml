@@ -1,0 +1,24 @@
+id: DF-0013
+title: Scheduled task created to run from a user-writable folder
+status: experimental
+author: Elidio Colonna
+created: 2026-12-05
+platform: windows
+severity: medium
+description: >-
+  schtasks.exe /create registers a task whose action points into a folder any user can
+  write to (AppData, Temp, Users\Public, ProgramData). Malware loaders and hands-on
+  attackers use this for persistence because it survives reboots and needs no admin
+  rights for a per-user task.
+attack: [T1053.005]
+data_sources:
+  - Sysmon Event ID 1 (Process creation)
+  - Defender for Endpoint DeviceProcessEvents
+  - Windows Security 4698 (task created) as a complementary source
+false_positives:
+  - Per-user updaters installed under AppData (some browser, chat and meeting clients)
+  - Software deployment tools that stage installers in ProgramData
+references:
+  - https://attack.mitre.org/techniques/T1053/005/
+  - https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/schtasks-create
+test_data: synthetic

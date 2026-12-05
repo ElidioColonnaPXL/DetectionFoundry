@@ -1,0 +1,29 @@
+<!-- DF-0012 Suspicious process opens LSASS memory. Requires Sysmon Event ID 10 with lsass.exe as TargetImage.
+     Wazuh follows the first matching sibling, and the built-in rules 92900-92999 also watch lsass access.
+     Rule 100120 catches what the built-ins miss; rule 100121 hangs under the built-in detections so
+     events they claim are still tagged as DF-0012 when they meet this detection's conditions. -->
+<group name="detectionfoundry,windows,sysmon,credential_access,">
+  <rule id="100120" level="12">
+    <if_group>sysmon_event_10</if_group>
+    <field name="win.eventdata.targetImage" type="pcre2">(?i)\\lsass\.exe$</field>
+    <field name="win.eventdata.grantedAccess" type="pcre2">(?i)^0x(1010|1410|1438|143a|1fffff|1f3fff)$</field>
+    <field name="win.eventdata.sourceImage" type="pcre2" negate="yes">(?i)(\\Windows Defender\\|\\System32\\+(wininit|csrss|lsm)\.exe$|\\wbem\\+WmiPrvSE\.exe$)</field>
+    <description>DF-0012: $(win.eventdata.sourceImage) opened LSASS with access $(win.eventdata.grantedAccess) (possible credential dumping)</description>
+    <options>no_full_log</options>
+    <mitre>
+      <id>T1003.001</id>
+    </mitre>
+  </rule>
+
+  <rule id="100121" level="12">
+    <if_group>sysmon_eid10_detections</if_group>
+    <field name="win.eventdata.targetImage" type="pcre2">(?i)\\lsass\.exe$</field>
+    <field name="win.eventdata.grantedAccess" type="pcre2">(?i)^0x(1010|1410|1438|143a|1fffff|1f3fff)$</field>
+    <field name="win.eventdata.sourceImage" type="pcre2" negate="yes">(?i)(\\Windows Defender\\|\\System32\\+(wininit|csrss|lsm)\.exe$|\\wbem\\+WmiPrvSE\.exe$)</field>
+    <description>DF-0012: $(win.eventdata.sourceImage) opened LSASS with access $(win.eventdata.grantedAccess) (possible credential dumping, also flagged by the Wazuh ruleset)</description>
+    <options>no_full_log</options>
+    <mitre>
+      <id>T1003.001</id>
+    </mitre>
+  </rule>
+</group>

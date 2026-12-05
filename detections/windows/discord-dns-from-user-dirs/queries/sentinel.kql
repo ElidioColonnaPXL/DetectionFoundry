@@ -1,0 +1,8 @@
+// Manual KQL: Defender for Endpoint keeps DNS lookups in DeviceEvents, not in a dns_query table.
+DeviceEvents
+| where ActionType == "DnsQueryResponse"
+| extend QueryName = tostring(parse_json(AdditionalFields).DnsQueryString)
+| where QueryName in~ ("discord.com", "discord.com.")
+| where InitiatingProcessFolderPath has_any (@"\Downloads\", @"\AppData\Local\Temp\")
+| project Timestamp, DeviceName, InitiatingProcessAccountName, InitiatingProcessFolderPath,
+          InitiatingProcessSHA256, QueryName

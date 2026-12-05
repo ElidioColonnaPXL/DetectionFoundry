@@ -1,0 +1,20 @@
+[
+  {
+    "timestamp": "2026-11-19T19:04:11Z",
+    "c-ip": "203.0.113.50",
+    "cs-method": "POST",
+    "c-uri": "/core/install.php?rewrite=ok&langcode=en&profile=standard&id=1&op=do_nojs",
+    "sc-status": 200,
+    "sc-bytes": 5123,
+    "cs-user-agent": "python-requests/2.32.3"
+  },
+  {
+    "timestamp": "2026-11-19T19:04:09Z",
+    "c-ip": "203.0.113.50",
+    "cs-method": "GET",
+    "c-uri": "/core/install.php?langcode=en&profile=standard",
+    "sc-status": 200,
+    "sc-bytes": 8840,
+    "cs-user-agent": "python-requests/2.32.3"
+  }
+]

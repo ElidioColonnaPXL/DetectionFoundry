@@ -1,0 +1,47 @@
+title: Suspicious Process Opens LSASS Memory
+id: 4f8a1c3e-6b2d-4a9f-8e7c-5d3b1a2c4e12
+status: experimental
+description: |
+  Detects a process opening lsass.exe with memory-read access masks commonly used by credential
+  dumpers, or with a call trace through dbghelp/dbgcore (MiniDumpWriteDump). Known security and
+  system components are filtered out.
+references:
+  - https://attack.mitre.org/techniques/T1003/001/
+author: Elidio Colonna (The Guarded Kernel)
+date: 2026-12-05
+tags:
+  - attack.credential-access
+  - attack.t1003.001
+logsource:
+  category: process_access
+  product: windows
+detection:
+  selection_target:
+    TargetImage|endswith: '\lsass.exe'
+  selection_access:
+    GrantedAccess:
+      - '0x1010'
+      - '0x1410'
+      - '0x1438'
+      - '0x143a'
+      - '0x1fffff'
+      - '0x1f3fff'
+  selection_dump_calltrace:
+    CallTrace|contains:
+      - 'dbghelp.dll'
+      - 'dbgcore.dll'
+  filter_defender:
+    SourceImage|startswith:
+      - 'C:\ProgramData\Microsoft\Windows Defender\Platform\'
+      - 'C:\Program Files\Windows Defender\'
+  filter_system:
+    SourceImage:
+      - 'C:\Windows\System32\wininit.exe'
+      - 'C:\Windows\System32\csrss.exe'
+      - 'C:\Windows\System32\lsm.exe'
+      - 'C:\Windows\System32\wbem\WmiPrvSE.exe'
+  condition: selection_target and (selection_access or selection_dump_calltrace) and not 1 of filter_*
+falsepositives:
+  - Security agents and backup software not yet filtered
+  - Announced administrator troubleshooting
+level: high

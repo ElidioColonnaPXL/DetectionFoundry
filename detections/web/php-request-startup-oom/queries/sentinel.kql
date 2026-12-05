@@ -1,0 +1,8 @@
+// Manual KQL. Assumes Apache error.log collected with the Azure Monitor Agent into a custom table
+// (here ApacheError_CL with the raw line in RawData). Adjust the table name to your DCR.
+ApacheError_CL
+| where RawData has "Allowed memory size of" and RawData has "exhausted"
+    and RawData has "in Unknown on line 0"
+| extend ClientIp = extract(@"\[client ([0-9a-fA-F\.:]+):\d+\]", 1, RawData),
+         WorkerPid = extract(@"\[pid (\d+)", 1, RawData)
+| project TimeGenerated, Computer, ClientIp, WorkerPid, RawData

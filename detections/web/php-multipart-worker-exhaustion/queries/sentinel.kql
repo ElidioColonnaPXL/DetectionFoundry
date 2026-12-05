@@ -1,0 +1,7 @@
+// Manual KQL. Assumes Apache combined access logs ingested into a custom table with parsed columns
+// (for example ApacheAccess_CL via a DCR transformation). Adjust table and column names to your parser.
+ApacheAccess_CL
+| where Method == "POST" and Url has ".php" and Status == 200 and toint(BytesSent) == 0
+| summarize Requests = count(), FirstSeen = min(TimeGenerated), LastSeen = max(TimeGenerated)
+    by ClientIp, Window = bin(TimeGenerated, 30s)
+| where Requests >= 40

@@ -1,0 +1,22 @@
+[
+  {
+    "EventID": 22,
+    "UtcTime": "2026-10-27 09:14:03.551",
+    "Computer": "ws-sales03.corp.local",
+    "Image": "C:\\Users\\jdoe\\Downloads\\keydis.exe",
+    "QueryName": "discord.com",
+    "QueryStatus": "0",
+    "QueryResults": "::ffff:162.159.128.233;",
+    "User": "CORP\\jdoe"
+  },
+  {
+    "EventID": 22,
+    "UtcTime": "2026-10-27 09:20:11.004",
+    "Computer": "ws-sales03.corp.local",
+    "Image": "C:\\Users\\jdoe\\AppData\\Local\\Temp\\7zS4A1B\\update.exe",
+    "QueryName": "Discord.com.",
+    "QueryStatus": "0",
+    "QueryResults": "::ffff:162.159.135.232;",
+    "User": "CORP\\jdoe"
+  }
+]

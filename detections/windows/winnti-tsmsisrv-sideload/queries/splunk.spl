@@ -1,0 +1,1 @@
+source="WinEventLog:Microsoft-Windows-Sysmon/Operational" EventCode=7 Image="*\\svchost.exe" ImageLoaded IN ("*\\TSMSISrv.dll", "*\\TSVIPSrv.dll")

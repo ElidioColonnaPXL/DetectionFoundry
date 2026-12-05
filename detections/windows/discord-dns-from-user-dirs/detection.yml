@@ -1,0 +1,31 @@
+id: DF-0003
+title: Discord DNS query from a Downloads or Temp directory
+status: experimental
+author: Elidio Colonna
+created: 2026-10-27
+modified: 2026-12-05
+platform: windows
+severity: low
+description: >-
+  A process running from a user's Downloads or AppData\Local\Temp folder resolves
+  discord.com. Malware such as the KeyDis keylogger uses the Discord bot API for
+  exfiltration, and freshly downloaded or unpacked tools usually run from these folders.
+  This is an investigation lead, not proof of exfiltration.
+attack: [T1567]
+intel:
+  malware: [KeyDis]
+data_sources:
+  - Sysmon Event ID 22 (DNS query)
+  - Defender for Endpoint DeviceEvents (DnsQueryResponse)
+false_positives:
+  - Portable Discord clients and legitimate bots run from Downloads
+  - Installers and developer tools unpacked into Temp
+references:
+  - https://theguardedkernel.be/articles/keydis/
+  - https://attack.mitre.org/techniques/T1567/
+article: https://theguardedkernel.be/articles/keydis/
+test_data: synthetic
+queries:
+  sentinel:
+    manual: true
+    reason: The Defender XDR pipeline has no dns_query mapping; MDE stores DNS in DeviceEvents.AdditionalFields.

@@ -1,0 +1,13 @@
+<!-- DF-0001 TSMSISrv or TSVIPSrv DLL loaded by svchost. Requires Sysmon Event ID 7 collection. -->
+<group name="detectionfoundry,windows,sysmon,persistence,">
+  <rule id="100010" level="12">
+    <if_group>sysmon_event7</if_group>
+    <field name="win.eventdata.image" type="pcre2">(?i)\\svchost\.exe$</field>
+    <field name="win.eventdata.imageLoaded" type="pcre2">(?i)\\(TSMSISrv|TSVIPSrv)\.dll$</field>
+    <description>DF-0001: svchost.exe loaded $(win.eventdata.imageLoaded), a DLL Windows does not ship (SessionEnv phantom DLL hijack, used by Winnti/APT41)</description>
+    <options>no_full_log</options>
+    <mitre>
+      <id>T1574.001</id>
+    </mitre>
+  </rule>
+</group>

@@ -1,0 +1,22 @@
+[
+  {
+    "EventID": 1,
+    "UtcTime": "2026-12-02 09:41:07.330",
+    "Computer": "ws-hr04.corp.local",
+    "Image": "C:\\Windows\\System32\\schtasks.exe",
+    "OriginalFileName": "schtasks.exe",
+    "CommandLine": "schtasks /create /sc minute /mo 15 /tn \"OneDrive Standalone Update\" /tr \"C:\\Users\\k.janssens\\AppData\\Roaming\\Microsoft\\updater.exe\" /f",
+    "ParentImage": "C:\\Users\\k.janssens\\AppData\\Local\\Temp\\setup_4f1.exe",
+    "User": "CORP\\k.janssens"
+  },
+  {
+    "EventID": 1,
+    "UtcTime": "2026-12-02 22:15:44.019",
+    "Computer": "srv-app03.corp.local",
+    "Image": "C:\\Windows\\System32\\schtasks.exe",
+    "OriginalFileName": "schtasks.exe",
+    "CommandLine": "schtasks.exe /Create /RU SYSTEM /SC ONSTART /TN WinSvcHelper /TR \"powershell -w hidden -f C:\\Users\\Public\\svc.ps1\"",
+    "ParentImage": "C:\\Windows\\System32\\cmd.exe",
+    "User": "CORP\\adm.peeters"
+  }
+]

@@ -1,0 +1,29 @@
+[
+  {
+    "timestamp": "2026-11-06T11:27:05Z",
+    "host": "jumpbox",
+    "program": "sshd",
+    "pid": "2211",
+    "user": "adminsvc",
+    "src_ip": "192.168.72.1",
+    "message": "Failed password for adminsvc from 192.168.72.1 port 61351 ssh2"
+  },
+  {
+    "timestamp": "2026-11-06T09:02:44Z",
+    "host": "jumpbox",
+    "program": "sshd",
+    "pid": "1980",
+    "user": "adminsvc",
+    "src_ip": "10.0.0.15",
+    "message": "Accepted publickey for adminsvc from 10.0.0.15 port 50022 ssh2: ED25519 SHA256:3x4mpl3"
+  },
+  {
+    "timestamp": "2026-11-06T09:10:12Z",
+    "host": "jumpbox",
+    "program": "sshd",
+    "pid": "1991",
+    "user": "elidio",
+    "src_ip": "10.0.0.15",
+    "message": "Accepted password for elidio from 10.0.0.15 port 50110 ssh2"
+  }
+]

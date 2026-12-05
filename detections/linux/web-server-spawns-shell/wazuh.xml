@@ -1,0 +1,20 @@
+<!-- DF-0010 Web server account starts a shell or network tool.
+     Requires auditd with an execve rule for the web user, for example:
+       -a always,exit -F arch=b64 -S execve -F uid=33 -k df_webuser_exec   (www-data on Debian/Ubuntu)
+       -a always,exit -F arch=b64 -S execve -F uid=48 -k df_webuser_exec   (apache on RHEL)
+     auditd SYSCALL records carry the executable and uid but not the parent image,
+     so this implementation keys on the account. -->
+<group name="detectionfoundry,linux,audit,execution,">
+  <rule id="100100" level="12">
+    <if_sid>80700</if_sid>
+    <field name="audit.type">^SYSCALL$</field>
+    <field name="audit.syscall">^59$|^322$</field>
+    <field name="audit.uid">^33$|^48$</field>
+    <field name="audit.exe" type="pcre2">/(sh|bash|dash|zsh|nc|ncat|netcat|nc\.openbsd|nc\.traditional|socat)$</field>
+    <description>DF-0010: web server account (uid $(audit.uid)) executed $(audit.exe): possible web shell or RCE</description>
+    <mitre>
+      <id>T1059.004</id>
+      <id>T1505.003</id>
+    </mitre>
+  </rule>
+</group>

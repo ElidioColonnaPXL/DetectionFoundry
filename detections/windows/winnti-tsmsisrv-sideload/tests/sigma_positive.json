@@ -1,0 +1,22 @@
+[
+  {
+    "EventID": 7,
+    "UtcTime": "2026-10-20 03:12:44.118",
+    "Computer": "srv-files01.corp.local",
+    "Image": "C:\\Windows\\System32\\svchost.exe",
+    "ImageLoaded": "C:\\Windows\\System32\\TSMSISrv.dll",
+    "Signed": "false",
+    "SignatureStatus": "Unavailable",
+    "User": "NT AUTHORITY\\SYSTEM"
+  },
+  {
+    "EventID": 7,
+    "UtcTime": "2026-10-20 03:12:45.002",
+    "Computer": "srv-files01.corp.local",
+    "Image": "C:\\Windows\\system32\\svchost.exe",
+    "ImageLoaded": "C:\\Windows\\System32\\tsvipsrv.dll",
+    "Signed": "false",
+    "SignatureStatus": "Unavailable",
+    "User": "NT AUTHORITY\\SYSTEM"
+  }
+]

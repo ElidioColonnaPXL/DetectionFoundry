@@ -1,0 +1,22 @@
+[
+  {
+    "EventID": 7,
+    "UtcTime": "2026-10-20 03:12:44.120",
+    "Computer": "srv-files01.corp.local",
+    "Image": "C:\\Windows\\System32\\svchost.exe",
+    "ImageLoaded": "C:\\Windows\\System32\\termsrv.dll",
+    "Signed": "true",
+    "SignatureStatus": "Valid",
+    "User": "NT AUTHORITY\\SYSTEM"
+  },
+  {
+    "EventID": 7,
+    "UtcTime": "2026-10-20 03:13:02.551",
+    "Computer": "ws-analyst07.corp.local",
+    "Image": "C:\\Tools\\procmon64.exe",
+    "ImageLoaded": "C:\\Lab\\TSMSISrv_poc\\TSMSISrv.dll",
+    "Signed": "false",
+    "SignatureStatus": "Unavailable",
+    "User": "CORP\\analyst"
+  }
+]

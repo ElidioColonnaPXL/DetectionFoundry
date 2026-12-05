@@ -1,0 +1,12 @@
+<!-- DF-0014 Drupal installer used on an installed site (CVE-2026-132165, CISA KEV). Requires web access logs. -->
+<group name="detectionfoundry,web,accesslog,attack,">
+  <rule id="100140" level="13">
+    <!-- 2xx/3xx lines usually land in built-in 31108 and POSTs in 31530; Wazuh follows the first match. -->
+    <if_sid>31100, 31108, 31530</if_sid>
+    <regex type="pcre2">"(POST [^" ]*/install\.php|GET [^" ]*/install\.php\?[^" ]*(profile|langcode)=)</regex>
+    <description>DF-0014: Drupal installer driven by $(srcip): $(url) (possible CVE-2026-132165 reinstall attack)</description>
+    <mitre>
+      <id>T1190</id>
+    </mitre>
+  </rule>
+</group>

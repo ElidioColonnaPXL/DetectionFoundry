@@ -1,0 +1,23 @@
+<!-- DF-0008 Burst of empty PHP POST responses from one client. Requires web access logs (Apache/Nginx combined). -->
+<group name="detectionfoundry,web,accesslog,">
+  <rule id="100080" level="3">
+    <!-- Wazuh follows the first matching sibling: 2xx/3xx lines usually land in 31108 ("simple" URLs)
+         and POSTs in 31530, so the rule hangs under all three. -->
+    <if_sid>31100, 31108, 31530</if_sid>
+    <regex type="pcre2">"POST [^" ]*\.php[^" ]* HTTP/[0-9.]+" 200 0 </regex>
+    <description>DF-0008: empty 200 response to a PHP POST from $(srcip)</description>
+    <mitre>
+      <id>T1499</id>
+    </mitre>
+  </rule>
+
+  <rule id="100081" level="12" frequency="40" timeframe="30">
+    <if_matched_sid>100080</if_matched_sid>
+    <same_srcip />
+    <description>DF-0008: 40+ empty PHP POST responses to $(srcip) in 30s (worker-pool occupation, PHP2Shell CVE-2026-109619)</description>
+    <mitre>
+      <id>T1499</id>
+      <id>T1190</id>
+    </mitre>
+  </rule>
+</group>

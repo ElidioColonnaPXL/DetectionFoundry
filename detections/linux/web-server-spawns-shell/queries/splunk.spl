@@ -1,0 +1,1 @@
+sourcetype="sysmon:linux" ParentImage IN ("*/apache2", "*/httpd", "*/nginx", "*/lighttpd") OR ParentImage="*/php-fpm*" OR User IN ("www-data", "apache", "nginx", "http") Image IN ("*/sh", "*/bash", "*/dash", "*/zsh", "*/nc", "*/ncat", "*/netcat", "*/nc.openbsd", "*/nc.traditional", "*/socat") NOT (CommandLine IN ("*/usr/sbin/sendmail*", "*/usr/lib/sendmail*"))

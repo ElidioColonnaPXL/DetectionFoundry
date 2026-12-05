@@ -1,0 +1,9 @@
+cases:
+  - name: OOM during request startup
+    location: /var/log/apache2/error.log
+    event: '[Wed Oct 28 08:42:59.466137 2026] [php:error] [pid 145:tid 145] [client 192.168.72.1:51234] PHP Fatal error:  Allowed memory size of 134217728 bytes exhausted (tried to allocate 20480 bytes) in Unknown on line 0'
+    expect: 100090
+  - name: OOM inside an application script
+    location: /var/log/apache2/error.log
+    event: '[Wed Oct 28 10:15:02.118000 2026] [php:error] [pid 201:tid 201] [client 10.20.1.14:50122] PHP Fatal error:  Allowed memory size of 134217728 bytes exhausted (tried to allocate 65536 bytes) in /var/www/html/reports/export.php on line 212'
+    expect: null

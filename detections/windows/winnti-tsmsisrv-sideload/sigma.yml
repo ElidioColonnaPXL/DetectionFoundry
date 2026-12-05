@@ -1,0 +1,32 @@
+title: TSMSISrv or TSVIPSrv DLL Loaded by Svchost
+id: 94368eb6-42a1-4a04-95f2-15374336a160
+status: experimental
+description: |
+  Detects svchost.exe loading TSMSISrv.dll or TSVIPSrv.dll. The SessionEnv service probes for
+  these DLLs but Windows does not ship them, so a load indicates a planted DLL (phantom DLL
+  hijack). Winnti/APT41 used TSMSISrv.dll for persistence in the RevivalStone campaign.
+references:
+  - https://www.lac.co.jp/lacwatch/report/20250213_004283.html
+  - https://posts.specterops.io/lateral-movement-scm-and-dll-hijacking-primer-d2f61e8ab992
+author: Elidio Colonna (The Guarded Kernel)
+date: 2026-10-24
+modified: 2026-12-05
+tags:
+  - attack.persistence
+  - attack.privilege-escalation
+  - attack.defense-evasion
+  - attack.t1574.001
+  - detection.emerging-threats
+logsource:
+  category: image_load
+  product: windows
+detection:
+  selection:
+    Image|endswith: '\svchost.exe'
+    ImageLoaded|endswith:
+      - '\TSMSISrv.dll'
+      - '\TSVIPSrv.dll'
+  condition: selection
+falsepositives:
+  - Red-team tooling that reuses the SessionEnv hijack
+level: high

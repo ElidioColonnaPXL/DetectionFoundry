@@ -1,0 +1,25 @@
+cases:
+  - name: unknown binary in Users\Public reads LSASS (0x1010, also claimed by built-in 92900)
+    log_format: json
+    location: EventChannel
+    event:
+      win:
+        system: {providerName: Microsoft-Windows-Sysmon, eventID: "10", channel: Microsoft-Windows-Sysmon/Operational, severityValue: INFORMATION, computer: ws-fin02.corp.local}
+        eventdata: {sourceImage: 'C:\\Users\\Public\\m64.exe', targetImage: 'C:\\Windows\\system32\\lsass.exe', grantedAccess: "0x1010"}
+    expect: 100121
+  - name: rundll32 comsvcs MiniDump with full access
+    log_format: json
+    location: EventChannel
+    event:
+      win:
+        system: {providerName: Microsoft-Windows-Sysmon, eventID: "10", channel: Microsoft-Windows-Sysmon/Operational, severityValue: INFORMATION, computer: ws-fin02.corp.local}
+        eventdata: {sourceImage: 'C:\\Windows\\System32\\rundll32.exe', targetImage: 'C:\\Windows\\system32\\lsass.exe', grantedAccess: "0x1fffff"}
+    expect: 100120
+  - name: Defender scans LSASS
+    log_format: json
+    location: EventChannel
+    event:
+      win:
+        system: {providerName: Microsoft-Windows-Sysmon, eventID: "10", channel: Microsoft-Windows-Sysmon/Operational, severityValue: INFORMATION, computer: ws-fin02.corp.local}
+        eventdata: {sourceImage: 'C:\\ProgramData\\Microsoft\\Windows Defender\\Platform\\4.18.25110.2-0\\MsMpEng.exe', targetImage: 'C:\\Windows\\system32\\lsass.exe', grantedAccess: "0x1410"}
+    expect: null

@@ -1,0 +1,20 @@
+# Built at test time into a minimal, non-executable PE. No malware is stored in the repo.
+positive:
+  - name: keydis-build-string-set
+    pe: true
+    ascii:
+      - "/api/v10/channels/%s/messages"
+      - "Authorization: Bot %s"
+      - "ADQI1G98G19FJ2IR31"
+      - "YEb NAts %zu: v0=0x%08x, v1=0x%08x"
+negative:
+  - name: discord-bot-client-library
+    pe: true
+    ascii: ["/api/v10/channels/%s/messages", "Authorization: Bot %s", "User-Agent: DiscordBot"]
+  - name: strings-in-a-text-report
+    pe: false
+    ascii:
+      - "/api/v10/channels/%s/messages"
+      - "Authorization: Bot %s"
+      - "ADQI1G98G19FJ2IR31"
+      - "YEb NAts %zu: v0=0x%08x, v1=0x%08x"

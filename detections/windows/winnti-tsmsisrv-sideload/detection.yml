@@ -1,0 +1,31 @@
+id: DF-0001
+title: TSMSISrv or TSVIPSrv DLL loaded by svchost
+status: experimental
+author: Elidio Colonna
+created: 2026-10-24
+modified: 2026-12-05
+platform: windows
+severity: high
+description: >-
+  svchost.exe loads TSMSISrv.dll or TSVIPSrv.dll. The Remote Desktop Configuration
+  service (SessionEnv) tries to load these DLLs, but Windows does not ship them, so a
+  successful load means someone planted one. Winnti (APT41) used TSMSISrv.dll this way
+  in the RevivalStone campaign.
+attack: [T1574.001]
+intel:
+  threat_actors: [APT41, Winnti Group]
+  malware: [Winnti]
+  misp_galaxy:
+    - misp-galaxy:threat-actor="APT41"
+data_sources:
+  - Sysmon Event ID 7 (Image loaded)
+  - Defender for Endpoint DeviceImageLoadEvents
+false_positives:
+  - Red-team or lab tooling that reuses the SessionEnv hijack (for example public TSMSISrv proof-of-concept code)
+  - A vendor product that ships a DLL with the same name (none known at time of writing)
+references:
+  - https://www.lac.co.jp/lacwatch/report/20250213_004283.html
+  - https://posts.specterops.io/lateral-movement-scm-and-dll-hijacking-primer-d2f61e8ab992
+  - https://attack.mitre.org/techniques/T1574/001/
+article: https://theguardedkernel.be/articles/tracking-winnti/
+test_data: synthetic
