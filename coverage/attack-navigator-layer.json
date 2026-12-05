@@ -1,0 +1,322 @@
+{
+  "name": "DetectionFoundry coverage",
+  "versions": {
+    "attack": "20",
+    "navigator": "5.1.0",
+    "layer": "4.5"
+  },
+  "domain": "enterprise-attack",
+  "description": "Techniques covered by DetectionFoundry detections. Score: experimental=1, test=2, stable=3, +1 per extra detection.",
+  "sorting": 3,
+  "layout": {
+    "layout": "side",
+    "showName": true,
+    "showID": true,
+    "expandedSubtechniques": "annotated"
+  },
+  "hideDisabled": false,
+  "techniques": [
+    {
+      "techniqueID": "T1003.001",
+      "tactic": "credential-access",
+      "score": 1,
+      "comment": "DF-0012 Suspicious process opens LSASS memory (experimental)",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1003",
+      "tactic": "credential-access",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1014",
+      "tactic": "stealth",
+      "score": 1,
+      "comment": "DF-0002 Winnti RevivalStone rootkit string cluster (experimental)",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1053.005",
+      "tactic": "execution",
+      "score": 1,
+      "comment": "DF-0013 Scheduled task created to run from a user-writable folder (experimental)",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1053",
+      "tactic": "execution",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1053.005",
+      "tactic": "persistence",
+      "score": 1,
+      "comment": "DF-0013 Scheduled task created to run from a user-writable folder (experimental)",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1053",
+      "tactic": "persistence",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1053.005",
+      "tactic": "privilege-escalation",
+      "score": 1,
+      "comment": "DF-0013 Scheduled task created to run from a user-writable folder (experimental)",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1053",
+      "tactic": "privilege-escalation",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1056.001",
+      "tactic": "collection",
+      "score": 1,
+      "comment": "DF-0004 KeyDis keylogger string cluster (experimental)",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1056",
+      "tactic": "collection",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1056.001",
+      "tactic": "credential-access",
+      "score": 1,
+      "comment": "DF-0004 KeyDis keylogger string cluster (experimental)",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1056",
+      "tactic": "credential-access",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1059.001",
+      "tactic": "execution",
+      "score": 1,
+      "comment": "DF-0006 Script host launches PowerShell that downloads and starts a file (experimental)",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1059",
+      "tactic": "execution",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1059.004",
+      "tactic": "execution",
+      "score": 1,
+      "comment": "DF-0010 Web server process or account starts a shell or network tool (experimental)",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1059.007",
+      "tactic": "execution",
+      "score": 1,
+      "comment": "DF-0005 Windows Script Host runs JavaScript from Downloads or Temp (experimental)",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1078.003",
+      "tactic": "stealth",
+      "score": 1,
+      "comment": "DF-0011 SSH password login to an account that has no password (experimental)",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1078",
+      "tactic": "stealth",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1078.003",
+      "tactic": "persistence",
+      "score": 1,
+      "comment": "DF-0011 SSH password login to an account that has no password (experimental)",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1078",
+      "tactic": "persistence",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1078.003",
+      "tactic": "privilege-escalation",
+      "score": 1,
+      "comment": "DF-0011 SSH password login to an account that has no password (experimental)",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1078",
+      "tactic": "privilege-escalation",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1078.003",
+      "tactic": "initial-access",
+      "score": 1,
+      "comment": "DF-0011 SSH password login to an account that has no password (experimental)",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1078",
+      "tactic": "initial-access",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1105",
+      "tactic": "command-and-control",
+      "score": 1,
+      "comment": "DF-0006 Script host launches PowerShell that downloads and starts a file (experimental)",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1190",
+      "tactic": "initial-access",
+      "score": 4,
+      "comment": "DF-0008 Burst of empty PHP POST responses from one client (experimental); DF-0009 PHP memory exhausted during request startup (experimental); DF-0011 SSH password login to an account that has no password (experimental); DF-0014 Drupal installer used on an installed site (experimental)",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1204.002",
+      "tactic": "execution",
+      "score": 1,
+      "comment": "DF-0005 Windows Script Host runs JavaScript from Downloads or Temp (experimental)",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1204",
+      "tactic": "execution",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1499",
+      "tactic": "impact",
+      "score": 1,
+      "comment": "DF-0008 Burst of empty PHP POST responses from one client (experimental)",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1505.003",
+      "tactic": "persistence",
+      "score": 1,
+      "comment": "DF-0010 Web server process or account starts a shell or network tool (experimental)",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1505",
+      "tactic": "persistence",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1558.003",
+      "tactic": "credential-access",
+      "score": 1,
+      "comment": "DF-0007 Kerberos service ticket requested with RC4 encryption (experimental)",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1558",
+      "tactic": "credential-access",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1567",
+      "tactic": "exfiltration",
+      "score": 2,
+      "comment": "DF-0003 Discord DNS query from a Downloads or Temp directory (experimental); DF-0004 KeyDis keylogger string cluster (experimental)",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1574.001",
+      "tactic": "stealth",
+      "score": 1,
+      "comment": "DF-0001 TSMSISrv or TSVIPSrv DLL loaded by svchost (experimental)",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1574",
+      "tactic": "stealth",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1574.001",
+      "tactic": "execution",
+      "score": 1,
+      "comment": "DF-0001 TSMSISrv or TSVIPSrv DLL loaded by svchost (experimental)",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1574",
+      "tactic": "execution",
+      "enabled": true,
+      "showSubtechniques": true
+    }
+  ],
+  "gradient": {
+    "colors": [
+      "#dbeafe",
+      "#1d4ed8"
+    ],
+    "minValue": 0,
+    "maxValue": 4
+  },
+  "legendItems": [
+    {
+      "label": "experimental",
+      "color": "#dbeafe"
+    },
+    {
+      "label": "stable or several detections",
+      "color": "#1d4ed8"
+    }
+  ],
+  "showTacticRowBackground": true,
+  "tacticRowBackground": "#0f172a",
+  "selectTechniquesAcrossTactics": true,
+  "selectSubtechniquesWithParent": false
+}

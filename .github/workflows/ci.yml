@@ -1,0 +1,60 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    name: Validate, convert, test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - id: month
+        run: echo "value=$(date +%Y-%m)" >> "$GITHUB_OUTPUT"
+      - name: Cache ATT&CK bundle (refreshed monthly)
+        uses: actions/cache@v4
+        with:
+          path: .cache
+          key: attack-${{ steps.month.outputs.value }}
+      - run: pip install -r requirements.txt
+      - name: Metadata, ATT&CK and README checks
+        run: python -m foundry validate
+      - name: Generated queries are up to date
+        run: python -m foundry convert --check
+      - name: Coverage map and catalog are up to date
+        run: python -m foundry coverage --check
+      - name: Sigma, YARA and intel tests
+        run: python -m pytest -q
+      - name: Wazuh bundle and MISP feed build
+        run: |
+          python -m foundry wazuh-bundle build/wazuh
+          python -m intel.misp_export
+      - uses: actions/upload-artifact@v4
+        with:
+          name: deployable-rules
+          path: build/
+
+  wazuh:
+    name: Wazuh rule replay
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Pull Wazuh manager image
+        run: docker pull wazuh/wazuh-manager:4.14.1
+      - name: Replay test events through wazuh-logtest
+        run: python -m foundry wazuh-test
